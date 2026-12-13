@@ -1,0 +1,1698 @@
+<!doctype html>
+<html lang="uk" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFF9ED" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15130D" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="Графік відключень ДТЕК для групи 6.1: що зараз, сьогодні, завтра й на тиждень.">
+<meta property="og:title" content="Світло · група 6.1">
+<meta property="og:description" content="Графік відключень ДТЕК для групи 6.1: що зараз, сьогодні, завтра й на тиждень.">
+<title>Світло · група 6.1</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='14' fill='%23F6E47E'/%3E%3Cpath d='M27 6 13 27h9l-3 15 15-22h-9l2-14z' fill='%23201C00'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400..700&display=swap">
+<style>
+/*
+ * Colors: the Android app's scheme (android/.../ui/Colors.kt), generated from the M3 Expressive
+ * design system with the DTEK yellow seed #FFE300. Keep both files in step.
+ */
+:root {
+  --font: Roboto, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --primary: #6B5F00;
+  --on-primary: #FFFFFF;
+  --primary-container: #F6E47E;
+  --on-primary-container: #514700;
+  --secondary: #645F45;
+  --secondary-container: #EBE3C1;
+  --on-secondary-container: #4C472F;
+  --surface: #FFF9ED;
+  --on-surface: #1D1C15;
+  --on-surface-variant: #4A473B;
+  --surface-container-low: #F9F3E8;
+  --surface-container: #F3EDE2;
+  --surface-container-high: #EDE8DC;
+  --surface-container-highest: #E7E2D7;
+  --inverse-surface: #323029;
+  --inverse-on-surface: #F6F0E5;
+  --error: #BA1A1A;
+  --error-container: #FFDAD6;
+  --on-error-container: #93000A;
+  --outline: #7B776A;
+  --outline-variant: #CCC6B7;
+  --primary-fixed: #F6E47E;
+  --primary-fixed-dim: #D8C765;
+  --on-primary-fixed: #201C00;
+  --warning: #825500;
+  --on-warning: #FFFFFF;
+  --warning-container: #FFDDB2;
+  --on-warning-container: #624000;
+  --success: #006A68;
+  /* "No power" gray, kept at least ΔE 15 from the power yellow. */
+  --off-fill: #B0AA9C;
+  --on-off-fill: #1D1C15;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --primary: #D8C765;
+    --on-primary: #383100;
+    --primary-container: #514700;
+    --on-primary-container: #F6E47E;
+    --secondary: #CFC7A7;
+    --secondary-container: #4C472F;
+    --on-secondary-container: #EBE3C1;
+    --surface: #15130D;
+    --on-surface: #E7E2D7;
+    --on-surface-variant: #CCC6B7;
+    --surface-container-low: #1D1C15;
+    --surface-container: #212019;
+    --surface-container-high: #2C2A23;
+    --surface-container-highest: #37352D;
+    --inverse-surface: #E7E2D7;
+    --inverse-on-surface: #323029;
+    --error: #FFB4AB;
+    --error-container: #93000A;
+    --on-error-container: #FFDAD6;
+    --outline: #959183;
+    --outline-variant: #4A473B;
+    --warning: #FFB94E;
+    --on-warning: #452B00;
+    --warning-container: #624000;
+    --on-warning-container: #FFDDB2;
+    --success: #80D5D2;
+    --off-fill: #4A473B;
+    --on-off-fill: #E7E2D7;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --primary: #D8C765;
+  --on-primary: #383100;
+  --primary-container: #514700;
+  --on-primary-container: #F6E47E;
+  --secondary: #CFC7A7;
+  --secondary-container: #4C472F;
+  --on-secondary-container: #EBE3C1;
+  --surface: #15130D;
+  --on-surface: #E7E2D7;
+  --on-surface-variant: #CCC6B7;
+  --surface-container-low: #1D1C15;
+  --surface-container: #212019;
+  --surface-container-high: #2C2A23;
+  --surface-container-highest: #37352D;
+  --inverse-surface: #E7E2D7;
+  --inverse-on-surface: #323029;
+  --error: #FFB4AB;
+  --error-container: #93000A;
+  --on-error-container: #FFDAD6;
+  --outline: #959183;
+  --outline-variant: #4A473B;
+  --warning: #FFB94E;
+  --on-warning: #452B00;
+  --warning-container: #624000;
+  --on-warning-container: #FFDDB2;
+  --success: #80D5D2;
+  --off-fill: #4A473B;
+  --on-off-fill: #E7E2D7;
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--surface); }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--surface);
+  color: var(--on-surface);
+  font: 400 14px/20px var(--font);
+  letter-spacing: 0.25px;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+h1, h2, p { margin: 0; font: inherit; }
+button { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; touch-action: manipulation; }
+a { color: inherit; text-decoration: none; touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--secondary); outline-offset: 2px; }
+.icon { display: block; flex: none; width: 24px; height: 24px; fill: currentColor; }
+.js .nojs { display: none; }
+
+/* State layer: hover 8%, pressed 10% of the content color, as in M3. */
+.press { position: relative; overflow: hidden; }
+.press::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms linear;
+}
+.press:active::after { opacity: 0.1; }
+@media (hover: hover) { .press:hover::after { opacity: 0.08; } .press:active::after { opacity: 0.1; } }
+
+/* ---------- Top app bar (M3 small TopAppBar) ---------- */
+
+.appbar { position: sticky; top: 0; z-index: 10; background: var(--surface); padding-top: env(safe-area-inset-top); }
+.appbar__row {
+  display: flex;
+  align-items: center;
+  max-width: 720px;
+  height: 64px;
+  margin: 0 auto;
+  padding: 0 max(4px, env(safe-area-inset-right)) 0 max(4px, env(safe-area-inset-left));
+}
+.appbar__titles { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; padding-inline-start: 12px; }
+.appbar__nav + .appbar__titles { padding-inline-start: 0; }
+.appbar__title { font: 400 22px/28px var(--font); letter-spacing: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.appbar__subtitle { font: 500 12px/16px var(--font); letter-spacing: 0.5px; color: var(--on-surface-variant); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.appbar__actions { display: flex; flex: none; }
+.icon-btn { position: relative; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; color: var(--on-surface-variant); }
+.icon-btn::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms linear;
+}
+.icon-btn:active::after { opacity: 0.1; }
+@media (hover: hover) { .icon-btn:hover::after { opacity: 0.08; } .icon-btn:active::after { opacity: 0.1; } }
+.appbar__nav { color: var(--on-surface); }
+.loader svg { width: 40px; height: 40px; fill: var(--primary); }
+
+/* ---------- Screen list ---------- */
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 4px max(16px, env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  --_bg: var(--surface-container-high);
+  --_fg: var(--on-surface);
+  --_ink: var(--outline-variant);
+  --_on-ink: var(--on-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border-radius: 28px;
+  background: var(--_bg);
+  color: var(--_fg);
+}
+/* Power wears the pastel DTEK yellow (a fixed role, same in both themes); no power is neutral gray. */
+.hero[data-state="on"] { --_bg: var(--primary-fixed); --_fg: var(--on-primary-fixed); --_ink: var(--primary-fixed-dim); --_on-ink: var(--on-primary-fixed); }
+.hero[data-state="off"] { --_bg: var(--surface-container-highest); --_fg: var(--on-surface); --_ink: var(--outline); --_on-ink: var(--surface); }
+.hero[data-state="maybe"] { --_bg: var(--warning-container); --_fg: var(--on-warning-container); --_ink: var(--warning); --_on-ink: var(--on-warning); }
+.hero__top { display: flex; align-items: center; gap: 16px; }
+.hero__art { position: relative; flex: none; display: grid; place-items: center; width: 76px; height: 76px; }
+.hero__shape { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--_ink); }
+.hero__icon { position: relative; width: 38px; height: 38px; color: var(--_on-ink); }
+/* The shape enters with a spring when the state changes, as AnimatedContent does in the app. */
+.hero__art--enter { animation: hero-enter 520ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+@keyframes hero-enter { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.hero__overline { font: 500 14px/20px var(--font); letter-spacing: 0.1px; opacity: 0.8; }
+.hero__state { font: 500 28px/36px var(--font); letter-spacing: 0; }
+.hero__next { display: flex; flex-direction: column; gap: 2px; }
+.hero__next-text { font: 400 22px/28px var(--font); letter-spacing: 0; }
+.hero__left { font: 400 16px/24px var(--font); letter-spacing: 0.5px; opacity: 0.85; }
+.hero__label { font: 500 14px/20px var(--font); letter-spacing: 0.1px; opacity: 0.8; }
+.events { display: flex; flex-direction: column; gap: 4px; }
+.event { position: relative; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; }
+.event::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: currentColor; opacity: 0.08; }
+.event--plain::before { display: none; }
+.event .icon { position: relative; width: 20px; height: 20px; }
+.event__time { position: relative; font: 500 14px/20px var(--font); letter-spacing: 0.1px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.event__text { position: relative; font: 400 14px/20px var(--font); letter-spacing: 0.25px; opacity: 0.9; }
+/* Linear wavy progress (M3 Expressive): 10px container, 4px stroke, 3px amplitude. */
+.wavy { height: 10px; color: var(--_fg); }
+.wavy svg { display: block; width: 100%; height: 10px; overflow: visible; }
+.wavy__active { fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.wavy__track { fill: none; stroke: currentColor; stroke-opacity: 0.22; stroke-width: 4; stroke-linecap: round; }
+.wavy__stop { fill: currentColor; }
+.hero__range { display: flex; justify-content: space-between; font: 500 12px/16px var(--font); letter-spacing: 0.5px; opacity: 0.85; font-variant-numeric: tabular-nums; }
+
+/* ---------- Notices ---------- */
+
+.notice { --_bg: var(--surface-container-high); --_fg: var(--on-surface); display: flex; gap: 16px; padding: 16px; border-radius: 16px; background: var(--_bg); color: var(--_fg); }
+.notice--error { --_bg: var(--error-container); --_fg: var(--on-error-container); }
+.notice--warning { --_bg: var(--warning-container); --_fg: var(--on-warning-container); }
+.notice--success { --_bg: var(--secondary-container); --_fg: var(--on-secondary-container); }
+.notice__body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.notice__title { font: 500 16px/24px var(--font); letter-spacing: 0.15px; }
+.notice__text { font: 400 14px/20px var(--font); letter-spacing: 0.25px; opacity: 0.9; overflow-wrap: anywhere; }
+.notice__action { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 24px;
+  border-radius: 20px;
+  font: 500 14px/20px var(--font);
+  letter-spacing: 0.1px;
+  white-space: nowrap;
+}
+.btn--icon { padding-inline-start: 16px; }
+.btn .icon { width: 18px; height: 18px; }
+.btn--filled { background: var(--primary); color: var(--on-primary); }
+.btn--tonal { background: var(--secondary-container); color: var(--on-secondary-container); }
+
+/* ---------- Cards ---------- */
+
+.card { display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 28px; background: var(--surface-container-low); }
+.card__head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0 8px; }
+.card__title { font: 400 22px/28px var(--font); letter-spacing: 0; }
+.card__sub { padding-bottom: 2px; font: 400 14px/20px var(--font); letter-spacing: 0.25px; color: var(--on-surface-variant); }
+.note { font: 400 14px/20px var(--font); letter-spacing: 0.25px; color: var(--on-surface-variant); }
+.flow { display: flex; flex-wrap: wrap; gap: 6px; }
+.chart { display: flex; flex-direction: column; gap: 6px; }
+
+/* Day totals wear the same fills as the chart segments they summarise. */
+.total {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px 0 8px;
+  border-radius: 8px;
+  font: 500 14px/20px var(--font);
+  letter-spacing: 0.1px;
+  white-space: nowrap;
+}
+.total .icon { width: 18px; height: 18px; }
+.total--off { background: var(--off-fill); color: var(--on-off-fill); }
+.total--on { background: var(--primary-fixed); color: var(--on-primary-fixed); }
+
+/* ---------- Strip: one day as a row of segments ---------- */
+
+.strip { --_h: 44px; --_r: 12px; position: relative; height: var(--_h); }
+.strip--lg { --_h: 56px; }
+.strip--sm { --_h: 20px; --_r: 8px; }
+.strip--hist { --_h: 22px; --_r: 8px; }
+.strip--hist-sm { --_h: 16px; --_r: 8px; }
+.seg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: var(--_r);
+  container-type: inline-size;
+  cursor: default;
+}
+.seg--past { opacity: 0.45; }
+.seg--on { background: var(--primary-fixed); color: var(--on-primary-fixed); }
+.seg--off { background: var(--off-fill); color: var(--on-off-fill); }
+/* "Maybe" is an outline rather than a third fill, so it never relies on hue alone. */
+.seg--maybe { box-shadow: inset 0 0 0 2px var(--warning); color: var(--on-surface); }
+.seg--unknown { box-shadow: inset 0 0 0 2px var(--outline-variant); color: var(--on-surface-variant); }
+/* Hour stop indicators, as on the M3 Expressive slider track. */
+.seg__stop { position: absolute; bottom: 6px; width: 3.5px; height: 3.5px; margin-left: -1.75px; border-radius: 50%; background: currentColor; opacity: 0.45; pointer-events: none; }
+.strip--sm .seg__stop, .strip--hist .seg__stop, .strip--hist-sm .seg__stop { top: 50%; bottom: auto; margin-top: -1.75px; }
+.seg--maybe .seg__stop { background: var(--warning); opacity: 0.8; }
+.seg--unknown .seg__stop { background: var(--outline-variant); opacity: 0.8; }
+.seg__body { position: relative; display: flex; align-items: center; gap: 6px; white-space: nowrap; pointer-events: none; }
+.seg__icon { width: 18px; height: 18px; }
+.seg--maybe .seg__icon { color: var(--warning); }
+.seg--unknown .seg__icon { color: var(--outline-variant); }
+.seg__text { display: flex; flex-direction: column; }
+.seg__range { font: 500 13px/16px var(--font); letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.seg__dur { font: 400 11px/14px var(--font); letter-spacing: 0; opacity: 0.85; }
+.strip:not(.strip--lg) .seg__dur { display: none; }
+/* Labels are dropped, never clipped: icon + text, then text alone, then the icon alone. */
+@container (max-width: 123.98px) { .seg__icon { display: none; } }
+@container (max-width: 99.98px) { .seg__text { display: none; } .seg__icon { display: block; } }
+@container (max-width: 29.98px) { .seg__body { display: none; } }
+.strip__now { position: absolute; top: 0; bottom: 0; z-index: 2; width: 2px; margin-left: -1px; border-radius: 1px; background: var(--on-surface); pointer-events: none; }
+
+/* ---------- Hour axis: even hours on the first line, odd hours on the second ---------- */
+
+.axis__ticks { position: relative; height: 8px; }
+.axis__tick { position: absolute; top: 0; width: 1px; height: 3.6px; margin-left: -0.5px; background: var(--outline-variant); }
+.axis__tick--odd { height: 6px; }
+.axis__tick--major { height: 8px; background: var(--outline); }
+.axis__tick:first-child { margin-left: 0; }
+.axis__tick:last-child { margin-left: -1px; }
+.axis__labels { position: relative; height: 32px; margin-top: 1px; }
+.axis__label {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font: 500 11px/16px var(--font);
+  letter-spacing: 0.5px;
+  color: var(--on-surface-variant);
+  font-variant-numeric: tabular-nums;
+}
+.axis__label--odd { top: 16px; opacity: 0.75; }
+.axis__label--now { font-weight: 700; color: var(--primary); opacity: 1; }
+.axis__label:first-child { transform: none; }
+.axis__label:last-child { transform: translateX(-100%); }
+
+/* ---------- Outage chips: the text twin of the chart ---------- */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px 0 8px;
+  border: 1px solid var(--outline-variant);
+  border-radius: 8px;
+  color: var(--on-surface);
+  font: 500 14px/20px var(--font);
+  letter-spacing: 0.1px;
+  white-space: nowrap;
+}
+.chip .icon { width: 18px; height: 18px; color: var(--on-surface-variant); }
+.chip[data-s="maybe"] .icon { color: var(--warning); }
+.chip__time { font-variant-numeric: tabular-nums; }
+.chip__meta { color: var(--on-surface-variant); }
+.chip--now { border-color: transparent; background: var(--secondary-container); color: var(--on-secondary-container); }
+.chip--now .chip__meta { color: inherit; }
+.chip--past { color: var(--on-surface-variant); }
+.chip--past .icon { opacity: 0.6; }
+
+/* ---------- Week ---------- */
+
+.week { display: flex; flex-direction: column; gap: 6px; }
+.week__row { display: flex; align-items: center; gap: 8px; }
+.week__row .strip { flex: 1 1 auto; }
+.week__day {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 24px;
+  border-radius: 12px;
+  font: 500 14px/20px var(--font);
+  letter-spacing: 0.1px;
+  color: var(--on-surface-variant);
+}
+.week__day--today { background: var(--secondary-container); color: var(--on-secondary-container); }
+.week__axis { margin-left: 48px; }
+
+/* ---------- Sources: a segmented list ---------- */
+
+.sources { display: flex; flex-direction: column; gap: 2px; }
+.sources__title { padding: 0 0 6px 4px; font: 500 14px/20px var(--font); letter-spacing: 0.1px; color: var(--on-surface-variant); }
+.source { display: flex; align-items: center; gap: 16px; padding: 12px 16px; border-radius: 4px; background: var(--surface-container); }
+.sources__title + .source { border-radius: 16px 16px 4px 4px; }
+.source:last-child { border-radius: 4px 4px 16px 16px; }
+.source__body { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; }
+.source__title { font: 400 16px/24px var(--font); letter-spacing: 0.5px; }
+.source__text { font: 400 14px/20px var(--font); letter-spacing: 0.25px; color: var(--on-surface-variant); }
+.source__trail { color: var(--on-surface-variant); }
+.ink-success { color: var(--success); }
+.ink-warning { color: var(--warning); }
+.ink-error { color: var(--error); }
+.ink-muted { color: var(--on-surface-variant); }
+
+/* ---------- History ---------- */
+
+.hist { gap: 12px; }
+.hist__head { display: flex; align-items: center; gap: 8px; }
+.hist__titles { display: flex; flex-direction: column; flex: 1 1 auto; gap: 2px; min-width: 0; }
+.hist__date { font: 500 16px/24px var(--font); letter-spacing: 0.15px; }
+.hist__count { font: 500 12px/16px var(--font); letter-spacing: 0.5px; color: var(--on-surface-variant); }
+.hist__rel { padding: 6px 12px; border-radius: 12px; background: var(--secondary-container); color: var(--on-secondary-container); font: 500 14px/20px var(--font); letter-spacing: 0.1px; }
+.version { display: flex; flex-direction: column; gap: 6px; padding-bottom: 2px; }
+.version__head { display: flex; align-items: center; gap: 8px; }
+.version__title { flex: 1 1 auto; min-width: 0; font: 400 14px/20px var(--font); letter-spacing: 0.1px; }
+.version--latest .version__title { font-weight: 600; }
+.version__latest { font: 500 12px/16px var(--font); letter-spacing: 0.5px; color: var(--primary); }
+.version__change { font: 400 12px/16px var(--font); letter-spacing: 0.4px; color: var(--on-surface-variant); }
+.version__stamp { font: 500 11px/16px var(--font); letter-spacing: 0.5px; color: var(--on-surface-variant); opacity: 0.8; }
+.empty { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 64px 16px; text-align: center; }
+.empty .icon { width: 48px; height: 48px; color: var(--on-surface-variant); }
+.empty__title { font: 500 16px/24px var(--font); letter-spacing: 0.15px; }
+.empty__text { max-width: 420px; color: var(--on-surface-variant); }
+
+/* ---------- Settings ---------- */
+
+.section { display: flex; flex-direction: column; gap: 8px; }
+.section__title { padding: 8px 0 0 16px; font: 500 14px/20px var(--font); letter-spacing: 0.1px; color: var(--primary); }
+.section__body { display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 28px; background: var(--surface-container-low); }
+.section__text { color: var(--on-surface-variant); }
+.section__text a { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
+.picker { display: flex; flex-direction: column; gap: 6px; }
+/* Connected button group: outer corners round, inner corners small, the checked button fully round. */
+.connected { display: flex; gap: 2px; }
+.toggle {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 40px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: var(--surface-container);
+  color: var(--on-surface-variant);
+  font: 500 14px/20px var(--font);
+  letter-spacing: 0.1px;
+  white-space: nowrap;
+  transition: border-radius 200ms cubic-bezier(0.2, 0, 0, 1), background-color 200ms linear, color 200ms linear;
+}
+.toggle:first-child { border-radius: 20px 8px 8px 20px; }
+.toggle:last-child { border-radius: 8px 20px 20px 8px; }
+.toggle[aria-checked="true"] { border-radius: 20px; background: var(--primary); color: var(--on-primary); }
+.toggle:active { border-radius: 8px; }
+
+/* ---------- Snackbar and tooltip ---------- */
+
+.snackbar {
+  position: fixed;
+  left: 50%;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 50;
+  width: calc(100% - 32px);
+  max-width: 560px;
+  padding: 14px 16px;
+  border-radius: 4px;
+  background: var(--inverse-surface);
+  color: var(--inverse-on-surface);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 4px 8px 3px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  transform: translate(-50%, 12px);
+  transition: opacity 150ms linear, transform 250ms cubic-bezier(0.2, 0, 0, 1);
+  pointer-events: none;
+}
+.snackbar--show { opacity: 1; transform: translate(-50%, 0); }
+.tip {
+  position: fixed;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--inverse-surface);
+  color: var(--inverse-on-surface);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 6px 2px rgba(0, 0, 0, 0.15);
+  transform: translate(-50%, calc(-100% - 8px));
+  white-space: nowrap;
+  pointer-events: none;
+}
+.tip__value { font: 500 14px/20px var(--font); letter-spacing: 0.1px; }
+.tip__label { font: 400 12px/16px var(--font); letter-spacing: 0.4px; opacity: 0.85; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__art--enter { animation: none; }
+  .snackbar, .toggle { transition: none; }
+}
+</style>
+<script>
+// Runs before first paint: marks scripted rendering and applies the saved theme without a flash.
+// If the app fails before it starts, the pre-rendered copy (no-js view) is shown instead.
+(function () {
+  var de = document.documentElement;
+  de.className = 'js';
+  try {
+    var theme = JSON.parse(localStorage.getItem('svitlo.theme'));
+    if (theme === 'light' || theme === 'dark') de.setAttribute('data-theme', theme);
+  } catch (e) { /* storage unavailable */ }
+  window.addEventListener('error', function () {
+    if (!window.__svitloStarted) de.className = 'no-js';
+  });
+})();
+</script>
+<script id="snapshot-data" type="application/json">null</script>
+</head>
+<body>
+<div id="app">
+  <div class="nojs">
+    <header class="appbar"><div class="appbar__row"><div class="appbar__titles">
+      <h1 class="appbar__title">Світло · група 6.1</h1>
+      <p class="appbar__subtitle">Графік відключень ДТЕК</p>
+    </div></div></header>
+    <main class="list">
+      <div class="notice notice--warning">
+        <svg class="icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M109-120q-11 0-20-5.5T75-140q-5-9-5.5-19.5T75-180l370-640q6-10 15.5-15t19.5-5q10 0 19.5 5t15.5 15l370 640q6 10 5.5 20.5T885-140q-5 9-14 14.5t-20 5.5H109Zm399.5-131.5Q520-263 520-280t-11.5-28.5Q497-320 480-320t-28.5 11.5Q440-297 440-280t11.5 28.5Q463-240 480-240t28.5-11.5Zm0-120Q520-383 520-400v-120q0-17-11.5-28.5T480-560q-17 0-28.5 11.5T440-520v120q0 17 11.5 28.5T480-360q17 0 28.5-11.5Z"/></svg>
+        <div class="notice__body">
+          <p class="notice__title">Графік відкривається лише в браузері</p>
+          <p class="notice__text">Цей перегляд не запускає скрипти, тому графік не завантажився. Так Telegram на iPhone показує файли. Відкрийте сторінку за посиланням або в Safari чи Chrome.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<div id="snackbar" class="snackbar" role="status" aria-live="polite" hidden></div>
+<script>
+(function () {
+  'use strict';
+
+  const CONFIG = {
+    defaultGroup: 'GPV6.1',
+    // Public mirror that copies the DTEK Kyiv region schedule every few minutes. The DTEK site itself
+    // cannot be read from a browser page: it sends no CORS headers and is behind a bot check.
+    mirrorUrl: 'https://raw.githubusercontent.com/Baskerville42/outage-data-ua/main/data/kyiv-region.json',
+    mirrorRepo: 'https://github.com/Baskerville42/outage-data-ua',
+    siteUrl: 'https://www.dtek-krem.com.ua/ua/shutdowns',
+    // The mirror's CDN caches for about 5 minutes, so polling faster brings nothing new.
+    refreshMs: 5 * 60 * 1000,
+    fetchTimeoutMs: 20 * 1000,
+    mirrorStaleMs: 60 * 60 * 1000,
+    historyDays: 60,
+  };
+  const KEY = { cache: 'svitlo.cache.v1', group: 'svitlo.group', theme: 'svitlo.theme', history: 'svitlo.history.v1' };
+
+  // Material Symbols Rounded paths (viewBox 0 -960 960 960), the same drawables as the Android app.
+  const ICON = {
+    arrow_back: 'm313-440 196 196q12 12 11.5 28T508-188q-12 11-28 11.5T452-188L188-452q-6-6-8.5-13t-2.5-15q0-8 2.5-15t8.5-13l264-264q11-11 27.5-11t28.5 11q12 12 12 28.5T508-715L313-520h447q17 0 28.5 11.5T800-480q0 17-11.5 28.5T760-440H313Z',
+    bolt: 'M360-360H236q-24 0-35.5-21.5T203-423l299-430q10-14 26-19.5t33 .5q17 6 25 21t6 32l-32 259h155q26 0 36.5 23t-6.5 43L416-100q-11 13-27 17t-31-3q-15-7-23.5-21.5T328-139l32-221Z',
+    cloud_done: 'm413-395-56-56q-12-12-28-12t-28 12q-12 12-12 28.5t12 28.5l85 86q12 12 28 12t28-12l169-169q12-12 12-29t-12-29q-12-12-29-12t-29 12L413-395ZM260-160q-91 0-155.5-63T40-377q0-78 47-139t123-78q25-92 100-149t170-57q117 0 198.5 81.5T760-520q69 8 114.5 59.5T920-340q0 75-52.5 127.5T740-160H260Zm0-80h480q42 0 71-29t29-71q0-42-29-71t-71-29h-60v-80q0-83-58.5-141.5T480-720q-83 0-141.5 58.5T280-520h-20q-58 0-99 41t-41 99q0 58 41 99t99 41Zm220-240Z',
+    cloud_off: 'M260-160q-92 0-156-64T40-380q0-77 47.5-137T210-594q3-8 6-15.5t6-16.5L84-764q-11-11-11-28t11-28q11-11 28-11t28 11l680 680q11 11 11.5 27.5T820-84q-11 11-27.5 11.5T764-83l-78-77H260Zm0-80h346L284-562q-2 11-3 21t-1 21h-20q-58 0-99 41t-41 99q0 58 41 99t99 41Zm185-161Zm419 191-58-56q17-14 25.5-32.5T840-340q0-42-29-71t-71-29h-60v-80q0-83-58.5-141.5T480-720q-27 0-52 6.5T380-693l-58-58q35-24 74.5-36.5T480-800q117 0 198.5 81.5T760-520q69 8 114.5 59.5T920-340q0 39-15 72.5T864-210ZM593-479Z',
+    event_upcoming: 'M760-80H640q-17 0-28.5-11.5T600-120q0-17 11.5-28.5T640-160h120v-400H200v120q0 17-11.5 28.5T160-400q-17 0-28.5-11.5T120-440v-280q0-33 23.5-56.5T200-800h40v-40q0-17 11.5-28.5T280-880q17 0 28.5 11.5T320-840v40h320v-40q0-17 11.5-28.5T680-880q17 0 28.5 11.5T720-840v40h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80Zm-393-80H80q-17 0-28.5-11.5T40-200q0-17 11.5-28.5T80-240h287l-75-76q-11-11-11.5-27.5T292-372q11-11 28-11t28 11l144 144q12 12 12 28t-12 28L348-28q-11 11-27.5 11.5T292-28q-11-11-11-28t11-28l75-76ZM200-640h560v-80H200v80Zm0 0v-80 80Z',
+    help: 'M513.5-254.5Q528-269 528-290t-14.5-35.5Q499-340 478-340t-35.5 14.5Q428-311 428-290t14.5 35.5Q457-240 478-240t35.5-14.5ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm4-572q25 0 43.5 16t18.5 40q0 22-13.5 39T502-525q-23 20-40.5 44T444-427q0 14 10.5 23.5T479-394q15 0 25.5-10t13.5-25q4-21 18-37.5t30-31.5q23-22 39.5-48t16.5-58q0-51-41.5-83.5T484-720q-38 0-72.5 16T359-655q-7 12-4.5 25.5T368-609q14 8 29 5t25-17q11-15 27.5-23t34.5-8Z',
+    history: 'M480-120q-126 0-223-76.5T131-392q-4-15 6-27.5t27-14.5q16-2 29 6t18 24q24 90 99 147t170 57q117 0 198.5-81.5T760-480q0-117-81.5-198.5T480-760q-69 0-129 32t-101 88h70q17 0 28.5 11.5T360-600q0 17-11.5 28.5T320-560H160q-17 0-28.5-11.5T120-600v-160q0-17 11.5-28.5T160-800q17 0 28.5 11.5T200-760v54q51-64 124.5-99T480-840q75 0 140.5 28.5t114 77q48.5 48.5 77 114T840-480q0 75-28.5 140.5t-77 114q-48.5 48.5-114 77T480-120Zm40-376 100 100q11 11 11 28t-11 28q-11 11-28 11t-28-11L452-452q-6-6-9-13.5t-3-15.5v-159q0-17 11.5-28.5T480-680q17 0 28.5 11.5T520-640v144Z',
+    info: 'M508.5-291.5Q520-303 520-320v-160q0-17-11.5-28.5T480-520q-17 0-28.5 11.5T440-480v160q0 17 11.5 28.5T480-280q17 0 28.5-11.5Zm0-320Q520-623 520-640t-11.5-28.5Q497-680 480-680t-28.5 11.5Q440-657 440-640t11.5 28.5Q463-600 480-600t28.5-11.5ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z',
+    language: 'M325-111.5q-73-31.5-127.5-86t-86-127.5Q80-398 80-480.5t31.5-155q31.5-72.5 86-127t127.5-86Q398-880 480.5-880t155 31.5q72.5 31.5 127 86t86 127Q880-563 880-480.5T848.5-325q-31.5 73-86 127.5t-127 86Q563-80 480.5-80T325-111.5ZM480-162q26-36 45-75t31-83H404q12 44 31 83t45 75Zm-104-16q-18-33-31.5-68.5T322-320H204q29 50 72.5 87t99.5 55Zm208 0q56-18 99.5-55t72.5-87H638q-9 38-22.5 73.5T584-178ZM170-400h136q-3-20-4.5-39.5T300-480q0-21 1.5-40.5T306-560H170q-5 20-7.5 39.5T160-480q0 21 2.5 40.5T170-400Zm216 0h188q3-20 4.5-39.5T580-480q0-21-1.5-40.5T574-560H386q-3 20-4.5 39.5T380-480q0 21 1.5 40.5T386-400Zm268 0h136q5-20 7.5-39.5T800-480q0-21-2.5-40.5T790-560H654q3 20 4.5 39.5T660-480q0 21-1.5 40.5T654-400Zm-16-240h118q-29-50-72.5-87T584-782q18 33 31.5 68.5T638-640Zm-234 0h152q-12-44-31-83t-45-75q-26 36-45 75t-31 83Zm-200 0h118q9-38 22.5-73.5T376-782q-56 18-99.5 55T204-640Z',
+    open_in_browser: 'M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H640q-17 0-28.5-11.5T600-160q0-17 11.5-28.5T640-200h120v-480H200v480h120q17 0 28.5 11.5T360-160q0 17-11.5 28.5T320-120H200Zm240-40v-206l-35 35q-12 12-28.5 11.5T348-332q-11-12-11.5-28t11.5-28l104-104q6-6 13-8.5t15-2.5q8 0 15 2.5t13 8.5l104 104q12 12 11.5 28T612-332q-12 12-28.5 12.5T555-331l-35-35v206q0 17-11.5 28.5T480-120q-17 0-28.5-11.5T440-160Z',
+    power_off: 'M420-120q-17 0-28.5-11.5T380-160v-80L263-357q-11-11-17-25.5t-6-30.5v-187q0-24 11-45t32-32v112L84-764q-11-11-11-28t11-28q11-11 28-11t28 11l680 680q11 11 11 28t-11 28q-11 11-28 11t-28-11L594-254l-14 14v80q0 17-11.5 28.5T540-120H420Zm266-268L320-754v-46q0-17 11.5-28.5T360-840q17 0 28.5 11.5T400-800v120h160v-120q0-17 11.5-28.5T600-840q17 0 28.5 11.5T640-800v160l-40-40h40q33 0 56.5 23.5T720-600v145q0 16-6 30.5T697-399l-11 11Z',
+    refresh: 'M480-160q-134 0-227-93t-93-227q0-134 93-227t227-93q69 0 132 28.5T720-690v-70q0-17 11.5-28.5T760-800q17 0 28.5 11.5T800-760v200q0 17-11.5 28.5T760-520H560q-17 0-28.5-11.5T520-560q0-17 11.5-28.5T560-600h128q-32-56-87.5-88T480-720q-100 0-170 70t-70 170q0 100 70 170t170 70q68 0 124.5-34.5T692-367q8-14 22.5-19.5t29.5-.5q16 5 23 21t-1 30q-41 80-117 128t-169 48Z',
+    remove: 'M240-440q-17 0-28.5-11.5T200-480q0-17 11.5-28.5T240-520h480q17 0 28.5 11.5T760-480q0 17-11.5 28.5T720-440H240Z',
+    settings: 'M433-80q-27 0-46.5-18T363-142l-9-66q-13-5-24.5-12T307-235l-62 26q-25 11-50 2t-39-32l-47-82q-14-23-8-49t27-43l53-40q-1-7-1-13.5v-27q0-6.5 1-13.5l-53-40q-21-17-27-43t8-49l47-82q14-23 39-32t50 2l62 26q11-8 23-15t24-12l9-66q4-26 23.5-44t46.5-18h94q27 0 46.5 18t23.5 44l9 66q13 5 24.5 12t22.5 15l62-26q25-11 50-2t39 32l47 82q14 23 8 49t-27 43l-53 40q1 7 1 13.5v27q0 6.5-2 13.5l53 40q21 17 27 43t-8 49l-48 82q-14 23-39 32t-50-2l-60-26q-11 8-23 15t-24 12l-9 66q-4 26-23.5 44T527-80h-94Zm7-80h79l14-106q31-8 57.5-23.5T639-327l99 41 39-68-86-65q5-14 7-29.5t2-31.5q0-16-2-31.5t-7-29.5l86-65-39-68-99 42q-22-23-48.5-38.5T533-694l-13-106h-79l-14 106q-31 8-57.5 23.5T321-633l-99-41-39 68 86 64q-5 15-7 30t-2 32q0 16 2 31t7 30l-86 65 39 68 99-42q22 23 48.5 38.5T427-266l13 106Zm42-180q58 0 99-41t41-99q0-58-41-99t-99-41q-59 0-99.5 41T342-480q0 58 40.5 99t99.5 41Zm-2-140Z',
+    sync: 'M240-478q0 45 17 87.5t53 78.5l10 10v-58q0-17 11.5-28.5T360-400q17 0 28.5 11.5T400-360v160q0 17-11.5 28.5T360-160H200q-17 0-28.5-11.5T160-200q0-17 11.5-28.5T200-240h70l-16-14q-52-46-73-105t-21-119q0-94 48-170.5T337-766q14-8 29.5-1t20.5 23q5 15-.5 30T367-691q-58 32-92.5 88.5T240-478Zm480-4q0-45-17-87.5T650-648l-10-10v58q0 17-11.5 28.5T600-560q-17 0-28.5-11.5T560-600v-160q0-17 11.5-28.5T600-800h160q17 0 28.5 11.5T800-760q0 17-11.5 28.5T760-720h-70l16 14q49 49 71.5 106.5T800-482q0 94-48 170.5T623-194q-14 8-29.5 1T573-216q-5-15 .5-30t19.5-23q58-32 92.5-88.5T720-482Z',
+  };
+
+  // M3 Expressive shapes (viewBox 0 0 100 100), 60 angle-aligned points each, so any two can morph.
+  const SHAPE = {
+    'sunny': 'M100 50C100 51.7 99.1 53.5 98.2 55.1C97.3 56.6 95.7 58.1 94.6 59.5C93.4 60.9 92.1 62.1 91.2 63.4C90.3 64.7 89.5 65.9 89 67.4C88.5 68.8 88.6 70.5 88.4 72.2C88.2 73.9 88.2 75.8 88 77.6C87.7 79.4 87.7 81.7 86.9 83.2C86.1 84.7 84.7 86.1 83.2 86.9C81.7 87.7 79.4 87.7 77.6 88C75.8 88.2 73.9 88.2 72.2 88.4C70.5 88.6 68.8 88.5 67.4 89C65.9 89.5 64.7 90.3 63.4 91.2C62.1 92.1 60.9 93.4 59.5 94.6C58.1 95.7 56.6 97.3 55.1 98.2C53.5 99.1 51.7 100 50 100C48.3 100 46.5 99.1 44.9 98.2C43.4 97.3 41.9 95.7 40.5 94.6C39.1 93.4 37.9 92.1 36.6 91.2C35.3 90.3 34.1 89.5 32.6 89C31.2 88.5 29.5 88.6 27.8 88.4C26.1 88.2 24.2 88.2 22.4 88C20.6 87.7 18.3 87.7 16.8 86.9C15.3 86.1 13.9 84.7 13.1 83.2C12.3 81.7 12.3 79.4 12 77.6C11.8 75.8 11.8 73.9 11.6 72.2C11.4 70.5 11.5 68.8 11 67.4C10.5 65.9 9.7 64.7 8.8 63.4C7.9 62.1 6.6 60.9 5.5 59.5C4.3 58.1 2.7 56.6 1.8 55.1C0.9 53.5 0 51.7 0 50C0 48.3 0.9 46.5 1.8 44.9C2.7 43.4 4.3 41.9 5.5 40.5C6.6 39.1 7.9 37.9 8.8 36.6C9.7 35.3 10.5 34.1 11 32.6C11.5 31.2 11.4 29.5 11.6 27.8C11.8 26.1 11.8 24.2 12 22.4C12.3 20.6 12.3 18.3 13.1 16.8C13.9 15.3 15.3 13.9 16.8 13.1C18.3 12.3 20.6 12.3 22.4 12C24.2 11.8 26.1 11.8 27.8 11.6C29.5 11.4 31.2 11.5 32.6 11C34.1 10.5 35.3 9.7 36.6 8.8C37.9 7.9 39.1 6.6 40.5 5.5C41.9 4.3 43.4 2.7 44.9 1.8C46.5 0.9 48.3 0 50 0C51.7 0 53.5 0.9 55.1 1.8C56.6 2.7 58.1 4.3 59.5 5.5C60.9 6.6 62.1 7.9 63.4 8.8C64.7 9.7 65.9 10.5 67.4 11C68.8 11.5 70.5 11.4 72.2 11.6C73.9 11.8 75.8 11.8 77.6 12C79.4 12.3 81.7 12.3 83.2 13.1C84.7 13.9 86.1 15.3 86.9 16.8C87.7 18.3 87.7 20.6 88 22.4C88.2 24.2 88.2 26.1 88.4 27.8C88.6 29.5 88.5 31.2 89 32.6C89.5 34.1 90.3 35.3 91.2 36.6C92.1 37.9 93.4 39.1 94.6 40.5C95.7 41.9 97.3 43.4 98.2 44.9C99.1 46.5 100 48.3 100 50Z',
+    'cookie-4': 'M86.8 50C86.8 51.3 86.9 52.5 87.2 53.9C87.5 55.3 88 56.7 88.6 58.2C89.1 59.7 90 61.4 90.5 63.2C91 64.9 91.5 66.7 91.6 68.5C91.7 70.3 91.6 72.1 91.3 73.9C91 75.6 90.5 77.3 89.8 78.9C89.1 80.5 88.2 82.1 87.1 83.4C86 84.8 84.8 86 83.4 87.1C82 88.2 80.5 89.1 78.9 89.8C77.3 90.5 75.6 91 73.9 91.3C72.1 91.6 70.3 91.7 68.5 91.6C66.7 91.5 64.9 91 63.2 90.5C61.4 90 59.7 89.1 58.2 88.5C56.6 88 55.3 87.4 53.9 87.2C52.5 86.9 51.3 86.7 50 86.8C48.7 86.8 47.5 86.9 46.1 87.2C44.7 87.5 43.3 88 41.8 88.6C40.3 89.1 38.6 90 36.8 90.5C35.1 91 33.3 91.5 31.5 91.6C29.7 91.7 27.9 91.6 26.1 91.3C24.4 91 22.7 90.5 21.1 89.8C19.5 89.1 17.9 88.2 16.6 87.1C15.2 86 14 84.8 12.9 83.4C11.8 82 10.9 80.5 10.2 78.9C9.5 77.3 9 75.6 8.7 73.9C8.4 72.1 8.3 70.3 8.4 68.5C8.6 66.7 9 64.9 9.5 63.2C10 61.4 10.9 59.7 11.5 58.2C12 56.6 12.6 55.3 12.9 53.9C13.1 52.5 13.3 51.3 13.3 50C13.2 48.7 13.1 47.5 12.8 46.1C12.5 44.7 12 43.3 11.4 41.8C10.9 40.3 10 38.6 9.5 36.8C9 35.1 8.5 33.3 8.4 31.5C8.3 29.7 8.4 27.9 8.7 26.1C9 24.4 9.5 22.7 10.2 21.1C10.9 19.5 11.8 17.9 12.9 16.6C14 15.2 15.2 14 16.6 12.9C18 11.8 19.5 10.9 21.1 10.2C22.7 9.5 24.4 9 26.1 8.7C27.9 8.4 29.7 8.3 31.5 8.4C33.3 8.6 35.1 9 36.8 9.5C38.6 10 40.3 10.9 41.8 11.5C43.4 12 44.7 12.6 46.1 12.9C47.5 13.1 48.7 13.3 50 13.3C51.3 13.2 52.5 13.1 53.9 12.8C55.3 12.5 56.7 12 58.2 11.4C59.7 10.9 61.4 10 63.2 9.5C64.9 9 66.7 8.5 68.5 8.4C70.3 8.3 72.1 8.4 73.9 8.7C75.6 9 77.3 9.5 78.9 10.2C80.5 10.9 82.1 11.8 83.4 12.9C84.8 14 86 15.2 87.1 16.6C88.2 18 89.1 19.5 89.8 21.1C90.5 22.7 91 24.4 91.3 26.1C91.6 27.9 91.7 29.7 91.6 31.5C91.5 33.3 91 35.1 90.5 36.8C90 38.6 89.1 40.3 88.5 41.8C88 43.4 87.4 44.7 87.2 46.1C86.9 47.5 86.7 48.7 86.8 50Z',
+    'soft-burst': 'M89.7 50C89.7 51.5 90.6 52.7 91.7 54.4C92.8 56 95.2 58 96.2 59.8C97.1 61.7 98.1 63.9 97.6 65.5C97 67 94.9 68.2 93.1 69.2C91.2 70.1 88.1 70.2 86.3 70.9C84.4 71.6 82.9 72.1 82.1 73.3C81.2 74.5 81.2 76.1 81.1 78C81.1 80 81.9 83 81.6 85.1C81.3 87.1 80.7 89.5 79.4 90.5C78.1 91.4 75.6 91.2 73.6 90.8C71.5 90.4 68.9 88.8 67 88.3C65.1 87.7 63.6 87.3 62.3 87.7C60.9 88.2 59.9 89.5 58.7 91C57.5 92.5 56.4 95.4 54.9 96.9C53.5 98.4 51.6 100 50 100C48.4 100 46.5 98.4 45.1 96.9C43.6 95.4 42.5 92.5 41.3 91C40.1 89.4 39.1 88.2 37.7 87.7C36.3 87.3 34.8 87.8 33 88.3C31.1 88.8 28.5 90.5 26.4 90.9C24.3 91.2 21.9 91.4 20.6 90.5C19.3 89.5 18.8 87.1 18.5 85C18.2 82.9 19 80 18.9 78C18.8 76.1 18.8 74.5 17.9 73.3C17 72.1 15.5 71.6 13.7 71C11.9 70.3 8.8 70.1 6.9 69.2C5 68.3 2.9 67 2.5 65.5C2 63.9 2.9 61.6 3.9 59.8C4.9 58 7.3 56 8.4 54.4C9.4 52.7 10.3 51.5 10.3 50C10.3 48.5 9.4 47.3 8.3 45.6C7.2 44 4.8 42 3.8 40.2C2.9 38.3 1.9 36.1 2.5 34.6C3 33 5.1 31.8 7 30.8C8.8 29.9 11.9 29.8 13.7 29.1C15.6 28.4 17.1 27.9 17.9 26.7C18.8 25.5 18.8 23.9 18.9 22C18.9 20 18.1 17 18.4 14.9C18.7 12.9 19.3 10.5 20.6 9.6C21.9 8.6 24.4 8.8 26.4 9.2C28.5 9.6 31.1 11.2 33 11.8C34.9 12.3 36.4 12.7 37.7 12.3C39.1 11.8 40.1 10.5 41.3 9C42.5 7.5 43.6 4.6 45.1 3.1C46.5 1.6 48.4 0 50 0C51.6 0 53.5 1.6 54.9 3.1C56.4 4.6 57.5 7.5 58.7 9.1C59.9 10.6 60.9 11.8 62.3 12.3C63.7 12.7 65.2 12.2 67.1 11.7C68.9 11.2 71.5 9.5 73.6 9.1C75.7 8.8 78.1 8.6 79.4 9.6C80.7 10.5 81.2 12.9 81.5 15C81.8 17.1 81 20 81.1 22C81.2 23.9 81.2 25.5 82.1 26.7C83 27.9 84.5 28.4 86.3 29.1C88.1 29.7 91.2 29.9 93.1 30.8C95 31.7 97.1 33 97.6 34.6C98 36.1 97.1 38.4 96.1 40.2C95.1 42 92.7 44 91.6 45.6C90.6 47.3 89.7 48.5 89.7 50Z',
+    'circle': 'M100 50C100 51.7 99.9 53.5 99.7 55.2C99.5 57 99.3 58.7 98.9 60.4C98.5 62.1 98.1 63.8 97.6 65.5C97 67.1 96.4 68.7 95.7 70.3C95 71.9 94.2 73.5 93.3 75C92.4 76.5 91.5 78 90.5 79.4C89.4 80.8 88.3 82.2 87.2 83.5C86 84.8 84.8 86 83.5 87.2C82.2 88.3 80.8 89.4 79.4 90.5C78 91.5 76.5 92.4 75 93.3C73.5 94.2 71.9 95 70.3 95.7C68.7 96.4 67.1 97 65.5 97.6C63.8 98.1 62.1 98.5 60.4 98.9C58.7 99.3 57 99.5 55.2 99.7C53.5 99.9 51.7 100 50 100C48.3 100 46.5 99.9 44.8 99.7C43 99.5 41.3 99.3 39.6 98.9C37.9 98.5 36.2 98.1 34.6 97.6C32.9 97 31.3 96.4 29.7 95.7C28.1 95 26.5 94.2 25 93.3C23.5 92.4 22 91.5 20.6 90.5C19.2 89.4 17.8 88.3 16.5 87.2C15.2 86 14 84.8 12.8 83.5C11.7 82.2 10.6 80.8 9.6 79.4C8.5 78 7.6 76.5 6.7 75C5.8 73.5 5 71.9 4.3 70.3C3.6 68.7 3 67.1 2.5 65.5C1.9 63.8 1.5 62.1 1.1 60.4C0.7 58.7 0.5 57 0.3 55.2C0.1 53.5 0 51.7 0 50C0 48.3 0.1 46.5 0.3 44.8C0.5 43 0.7 41.3 1.1 39.6C1.5 37.9 1.9 36.2 2.5 34.6C3 32.9 3.6 31.3 4.3 29.7C5 28.1 5.8 26.5 6.7 25C7.6 23.5 8.5 22 9.6 20.6C10.6 19.2 11.7 17.8 12.8 16.5C14 15.2 15.2 14 16.5 12.8C17.8 11.7 19.2 10.6 20.6 9.6C22 8.5 23.5 7.6 25 6.7C26.5 5.8 28.1 5 29.7 4.3C31.3 3.6 32.9 3 34.6 2.5C36.2 1.9 37.9 1.5 39.6 1.1C41.3 0.7 43 0.5 44.8 0.3C46.5 0.1 48.3 0 50 0C51.7 0 53.5 0.1 55.2 0.3C57 0.5 58.7 0.7 60.4 1.1C62.1 1.5 63.8 1.9 65.5 2.5C67.1 3 68.7 3.6 70.3 4.3C71.9 5 73.5 5.8 75 6.7C76.5 7.6 78 8.5 79.4 9.6C80.8 10.6 82.2 11.7 83.5 12.8C84.8 14 86 15.2 87.2 16.5C88.3 17.8 89.4 19.2 90.5 20.6C91.5 22 92.4 23.5 93.3 25C94.2 26.5 95 28.1 95.7 29.7C96.4 31.3 97 32.9 97.6 34.6C98.1 36.2 98.5 37.9 98.9 39.6C99.3 41.3 99.5 43 99.7 44.8C99.9 46.5 100 48.3 100 50Z',
+    'cookie-9': 'M97.8 50C97.2 51.6 96.1 53.2 95.5 54.8C94.9 56.3 94.3 57.8 94.1 59.4C93.9 61 94.2 62.6 94.2 64.4C94.3 66.1 94.6 68 94.4 69.8C94.2 71.5 93.6 73.2 92.9 74.8C92.1 76.3 91.1 77.7 89.8 78.9C88.6 80.1 86.9 81 85.4 81.9C83.9 82.7 82.1 83.2 80.7 84.1C79.3 85 78.1 86 77 87.2C75.9 88.5 75.2 90.2 74 91.6C72.9 92.9 71.6 94.4 70.2 95.4C68.8 96.3 67.1 97.1 65.4 97.5C63.8 98 61.9 98.1 60.2 98C58.4 97.8 56.6 97 54.9 96.7C53.2 96.4 51.6 95.9 50 95.9C48.4 95.9 46.8 96.4 45.1 96.7C43.4 97 41.6 97.8 39.8 98C38.1 98.1 36.2 98 34.6 97.5C32.9 97.1 31.2 96.3 29.8 95.4C28.4 94.4 27.1 92.9 26 91.6C24.8 90.2 24.1 88.5 23 87.2C21.9 86 20.7 85 19.3 84.1C17.9 83.2 16.1 82.7 14.6 81.9C13.1 81 11.4 80.1 10.2 78.9C8.9 77.7 7.9 76.3 7.1 74.8C6.4 73.2 5.8 71.5 5.6 69.8C5.4 68 5.7 66.1 5.8 64.4C5.8 62.6 6.1 61 5.9 59.4C5.7 57.8 5.1 56.3 4.5 54.8C3.9 53.2 2.8 51.6 2.3 50C1.7 48.4 1.4 46.6 1.5 44.9C1.5 43.2 1.8 41.5 2.4 39.9C3 38.3 4 36.8 5 35.4C6.1 34 7.7 32.9 8.8 31.7C9.9 30.4 10.8 29.2 11.6 27.8C12.3 26.4 12.5 24.8 13.1 23.2C13.6 21.6 13.9 19.7 14.7 18.2C15.5 16.7 16.5 15.3 17.7 14.1C18.9 13 20.3 12 21.9 11.3C23.4 10.6 25.2 10.2 26.9 9.9C28.6 9.7 30.4 9.9 32 9.6C33.6 9.2 35 8.8 36.4 8.1C37.8 7.4 39.1 6.2 40.5 5.3C41.9 4.4 43.5 3.4 45 2.8C46.6 2.3 48.3 2 50 2C51.7 2 53.4 2.3 55 2.8C56.5 3.4 58.1 4.4 59.5 5.3C60.9 6.2 62.2 7.4 63.6 8.1C65 8.8 66.4 9.2 68 9.6C69.6 9.9 71.4 9.7 73.1 9.9C74.8 10.2 76.6 10.6 78.1 11.3C79.7 12 81.1 13 82.3 14.1C83.5 15.3 84.5 16.7 85.3 18.2C86.1 19.7 86.4 21.6 86.9 23.2C87.5 24.8 87.7 26.4 88.4 27.8C89.2 29.2 90.1 30.4 91.2 31.7C92.3 32.9 93.9 34 95 35.4C96 36.8 97 38.3 97.6 39.9C98.2 41.5 98.5 43.2 98.5 44.9C98.6 46.6 98.3 48.4 97.8 50Z',
+    'pentagon': 'M95.5 50C95 51.6 94.4 53.1 93.9 54.6C93.4 56.1 93 57.6 92.5 59C92 60.5 91.5 61.9 91 63.3C90.6 64.8 90.1 66.2 89.6 67.6C89.1 69.1 88.6 70.5 88.1 72C87.6 73.5 87.1 75 86.6 76.6C86.1 78.2 85.6 79.8 85 81.5C84.3 83.1 83.8 85 82.8 86.5C81.9 87.9 80.7 89.3 79.4 90.4C78 91.5 76.5 92.4 74.8 93C73.2 93.6 71.4 93.9 69.6 94.1C67.9 94.2 66 94.1 64.3 94.1C62.6 94.1 61 94.1 59.4 94.1C57.8 94.1 56.2 94.1 54.6 94.1C53.1 94.1 51.5 94.1 50 94.1C48.5 94.1 46.9 94.1 45.4 94.1C43.8 94.1 42.2 94.1 40.6 94.1C39 94.1 37.4 94.1 35.7 94.1C34 94.1 32.1 94.2 30.4 94.1C28.6 93.9 26.8 93.6 25.2 93C23.5 92.4 22 91.5 20.6 90.4C19.3 89.3 18.1 87.9 17.2 86.5C16.2 85 15.7 83.1 15 81.5C14.4 79.8 13.9 78.2 13.4 76.6C12.9 75 12.4 73.5 11.9 72C11.4 70.5 10.9 69.1 10.4 67.6C9.9 66.2 9.4 64.8 9 63.3C8.5 61.9 8 60.5 7.5 59C7 57.6 6.6 56.1 6.1 54.6C5.6 53.1 5 51.6 4.5 50C4 48.4 3.5 46.7 3.3 45.1C3.1 43.4 3.2 41.7 3.5 40.1C3.9 38.5 4.5 36.9 5.4 35.5C6.2 34.1 7.4 32.8 8.7 31.6C9.9 30.4 11.5 29.5 12.8 28.5C14.1 27.6 15.4 26.7 16.7 25.8C17.9 24.9 19.1 24.1 20.3 23.3C21.5 22.4 22.6 21.6 23.7 20.8C24.9 20 26 19.2 27.1 18.5C28.2 17.7 29.3 16.9 30.4 16.1C31.6 15.3 32.7 14.5 33.8 13.7C35 12.9 36.2 12 37.4 11.2C38.6 10.3 39.8 9.3 41.2 8.6C42.5 7.8 44 7.1 45.4 6.6C46.9 6.2 48.5 6 50 6C51.5 6 53.1 6.2 54.6 6.6C56 7.1 57.5 7.8 58.8 8.6C60.2 9.3 61.4 10.3 62.6 11.2C63.8 12 65 12.9 66.2 13.7C67.3 14.5 68.4 15.3 69.6 16.1C70.7 16.9 71.8 17.7 72.9 18.5C74 19.2 75.1 20 76.3 20.8C77.4 21.6 78.5 22.4 79.7 23.3C80.9 24.1 82.1 24.9 83.3 25.8C84.6 26.7 85.9 27.6 87.2 28.5C88.5 29.5 90.1 30.4 91.3 31.6C92.6 32.8 93.8 34.1 94.7 35.5C95.5 36.9 96.1 38.5 96.5 40.1C96.8 41.7 96.9 43.4 96.7 45.1C96.5 46.7 96 48.4 95.5 50Z',
+    'pill': 'M96.8 50C96.5 51.6 96.2 53.2 95.7 54.8C95.2 56.4 94.7 57.9 94 59.4C93.4 60.8 92.7 62.3 91.9 63.6C91.1 65 90.3 66.3 89.4 67.5C88.5 68.8 87.5 69.9 86.5 71.1C85.5 72.2 84.4 73.2 83.4 74.3C82.4 75.3 81.4 76.3 80.4 77.3C79.3 78.3 78.3 79.3 77.3 80.4C76.3 81.4 75.3 82.4 74.3 83.4C73.2 84.4 72.2 85.5 71.1 86.5C69.9 87.5 68.8 88.5 67.5 89.4C66.3 90.3 65 91.1 63.6 91.9C62.3 92.7 60.8 93.4 59.4 94C57.9 94.7 56.4 95.2 54.8 95.7C53.2 96.2 51.6 96.5 50 96.8C48.4 97.1 46.7 97.3 45 97.4C43.4 97.4 41.7 97.3 40 97.1C38.3 96.9 36.6 96.7 35 96.3C33.3 96 31.6 95.5 30 95C28.4 94.4 26.7 93.7 25.2 93C23.7 92.2 22.1 91.3 20.7 90.3C19.2 89.4 17.9 88.3 16.6 87.2C15.2 86 14 84.8 12.9 83.5C11.7 82.1 10.6 80.8 9.7 79.3C8.7 77.9 7.8 76.3 7.1 74.8C6.3 73.3 5.6 71.6 5 70C4.5 68.4 4 66.7 3.7 65.1C3.3 63.4 3.1 61.7 2.9 60C2.7 58.3 2.6 56.6 2.6 55C2.7 53.3 2.9 51.6 3.2 50C3.5 48.4 3.8 46.8 4.3 45.2C4.8 43.6 5.3 42.1 6 40.6C6.6 39.2 7.3 37.7 8.1 36.4C8.9 35 9.7 33.7 10.6 32.5C11.5 31.2 12.5 30.1 13.5 28.9C14.5 27.8 15.6 26.8 16.6 25.7C17.6 24.7 18.6 23.7 19.7 22.7C20.7 21.7 21.7 20.7 22.7 19.7C23.7 18.6 24.7 17.6 25.7 16.6C26.8 15.6 27.8 14.5 28.9 13.5C30.1 12.5 31.2 11.5 32.5 10.6C33.7 9.7 35 8.9 36.4 8.1C37.7 7.3 39.2 6.6 40.6 6C42.1 5.3 43.6 4.8 45.2 4.3C46.8 3.8 48.4 3.5 50 3.2C51.6 2.9 53.3 2.7 55 2.6C56.6 2.6 58.3 2.7 60 2.9C61.7 3.1 63.4 3.3 65.1 3.7C66.7 4 68.4 4.5 70 5C71.6 5.6 73.3 6.3 74.8 7.1C76.3 7.8 77.9 8.7 79.3 9.7C80.8 10.6 82.1 11.7 83.5 12.9C84.8 14 86 15.2 87.2 16.6C88.3 17.9 89.4 19.2 90.3 20.7C91.3 22.1 92.2 23.7 93 25.2C93.7 26.7 94.4 28.4 95 30C95.5 31.6 96 33.3 96.3 35C96.7 36.6 96.9 38.3 97.1 40C97.3 41.7 97.4 43.4 97.4 45C97.3 46.7 97.1 48.4 96.8 50Z',
+    'oval': 'M88.1 50C87.6 51.3 87 52.6 86.4 53.8C85.8 55 85.1 56.2 84.5 57.3C83.8 58.5 83.2 59.5 82.5 60.6C81.8 61.6 81.1 62.6 80.4 63.5C79.7 64.5 79 65.4 78.3 66.3C77.6 67.2 76.8 68.1 76.1 69C75.3 69.8 74.6 70.6 73.8 71.4C73 72.2 72.2 73 71.4 73.8C70.6 74.6 69.8 75.3 69 76.1C68.1 76.8 67.2 77.6 66.3 78.3C65.4 79 64.5 79.7 63.5 80.4C62.6 81.1 61.6 81.8 60.6 82.5C59.5 83.2 58.5 83.8 57.3 84.5C56.2 85.1 55 85.8 53.8 86.4C52.6 87 51.3 87.6 50 88.1C48.7 88.7 47.3 89.2 45.8 89.7C44.4 90.1 42.9 90.6 41.3 90.9C39.7 91.3 38.1 91.6 36.4 91.8C34.8 91.9 33 92 31.3 92C29.6 91.9 27.8 91.7 26.1 91.4C24.4 91 22.7 90.5 21.1 89.8C19.5 89 18 88.2 16.6 87.1C15.2 86 14 84.8 12.9 83.4C11.9 82 11 80.5 10.2 78.9C9.5 77.3 9 75.6 8.6 73.9C8.3 72.2 8.1 70.4 8 68.7C8 67 8.1 65.2 8.2 63.6C8.4 61.9 8.7 60.3 9.1 58.7C9.4 57.1 9.9 55.6 10.3 54.2C10.8 52.7 11.3 51.3 11.9 50C12.4 48.7 13 47.4 13.6 46.2C14.2 45 14.9 43.8 15.5 42.7C16.2 41.5 16.8 40.5 17.5 39.5C18.2 38.4 18.9 37.4 19.6 36.5C20.3 35.5 21 34.6 21.7 33.7C22.4 32.8 23.2 31.9 23.9 31.1C24.7 30.2 25.4 29.4 26.2 28.6C27 27.8 27.8 27 28.6 26.2C29.4 25.4 30.2 24.7 31.1 23.9C31.9 23.2 32.8 22.4 33.7 21.7C34.6 21 35.5 20.3 36.5 19.6C37.4 18.9 38.4 18.2 39.5 17.5C40.5 16.8 41.5 16.2 42.7 15.5C43.8 14.9 45 14.2 46.2 13.6C47.4 13 48.7 12.4 50 11.9C51.3 11.3 52.7 10.8 54.2 10.3C55.6 9.9 57.1 9.4 58.7 9.1C60.3 8.7 61.9 8.4 63.6 8.2C65.2 8.1 67 8 68.7 8C70.4 8.1 72.2 8.3 73.9 8.6C75.6 9 77.3 9.5 78.9 10.2C80.5 11 82 11.9 83.4 12.9C84.8 14 86 15.2 87.1 16.6C88.2 18 89 19.5 89.8 21.1C90.5 22.7 91 24.4 91.4 26.1C91.7 27.8 91.9 29.6 92 31.3C92 33 91.9 34.8 91.8 36.4C91.6 38.1 91.3 39.7 90.9 41.3C90.6 42.9 90.1 44.4 89.7 45.8C89.2 47.3 88.7 48.7 88.1 50Z',
+  };
+  const LOADING_SEQUENCE = ['soft-burst', 'cookie-9', 'pentagon', 'pill', 'sunny', 'cookie-4', 'oval'];
+  const HERO_SHAPE = { on: 'sunny', off: 'cookie-4', maybe: 'soft-burst', unknown: 'circle' };
+
+  // Pristine copy of the page, taken before the first render; saved files are built from it.
+  const TEMPLATE = document.documentElement.cloneNode(true);
+
+  // ---------- Helpers ----------
+
+  const store = {
+    get(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw == null ? fallback : JSON.parse(raw);
+      } catch { return fallback; }
+    },
+    set(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* storage full or unavailable */ }
+    },
+  };
+
+  const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ESC[ch]);
+  const capitalize = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
+  const clamp01 = (v) => Math.max(0, Math.min(1, v));
+
+  function icon(name, cls) {
+    return `<svg class="icon${cls ? ` ${cls}` : ''}" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="${ICON[name]}"/></svg>`;
+  }
+
+  function groupLabel(group) {
+    return String(group).replace(/^GPV/i, '');
+  }
+
+  // ---------- Time (Kyiv wall clock) ----------
+
+  // Older ICU builds only know the legacy zone name.
+  const TZ = ['Europe/Kyiv', 'Europe/Kiev'].find((tz) => {
+    try { new Intl.DateTimeFormat('en', { timeZone: tz }); return true; } catch { return false; }
+  });
+  const partsFmt = new Intl.DateTimeFormat('en-CA', {
+    timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  });
+  const clockFmt = new Intl.DateTimeFormat('uk-UA', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  const receivedFmt = new Intl.DateTimeFormat('uk-UA', { timeZone: TZ, day: 'numeric', month: 'short' });
+  const stampFmt = new Intl.DateTimeFormat('uk-UA', { timeZone: TZ, day: '2-digit', month: '2-digit' });
+  // Calendar dates are kept as UTC midnights, so these format in UTC.
+  const dayFullFmt = new Intl.DateTimeFormat('uk-UA', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+  const dayMonthFmt = new Intl.DateTimeFormat('uk-UA', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+  const weekdayFmt = new Intl.DateTimeFormat('uk-UA', { weekday: 'long', timeZone: 'UTC' });
+  const shortDayFmt = new Intl.DateTimeFormat('uk-UA', { day: '2-digit', month: '2-digit', timeZone: 'UTC' });
+
+  // Wall-clock date (YYYY-MM-DD) and minutes since midnight in Kyiv.
+  function kyivParts(date) {
+    const p = {};
+    for (const x of partsFmt.formatToParts(date)) p[x.type] = x.value;
+    // Some engines print midnight as 24 even with h23.
+    return { ymd: `${p.year}-${p.month}-${p.day}`, minutes: (Number(p.hour) % 24) * 60 + Number(p.minute) };
+  }
+
+  function ymdToUtcDate(ymd) {
+    const [y, m, d] = ymd.split('-').map(Number);
+    return new Date(Date.UTC(y, m - 1, d));
+  }
+
+  // Calendar arithmetic in UTC avoids DST shifts.
+  function addDaysYmd(ymd, n) {
+    const date = ymdToUtcDate(ymd);
+    date.setUTCDate(date.getUTCDate() + n);
+    return date.toISOString().slice(0, 10);
+  }
+
+  // DTEK preset uses 1 = Monday ... 7 = Sunday.
+  function weekdayOfYmd(ymd) {
+    return ((ymdToUtcDate(ymd).getUTCDay() + 6) % 7) + 1;
+  }
+
+  const clock = (ms) => (ms ? clockFmt.format(new Date(ms)) : '—');
+  const dateLabel = (ymd) => dayFullFmt.format(ymdToUtcDate(ymd));
+  const dayMonth = (ymd) => dayMonthFmt.format(ymdToUtcDate(ymd));
+
+  // ---------- Schedule maths (port of android data/ScheduleMath.kt) ----------
+
+  // DTEK hourly slot code -> [first half-hour, second half-hour] state.
+  const SLOT_HALVES = {
+    yes: ['on', 'on'],
+    no: ['off', 'off'],
+    first: ['off', 'on'],
+    second: ['on', 'off'],
+    maybe: ['maybe', 'maybe'],
+    mfirst: ['maybe', 'on'],
+    msecond: ['on', 'maybe'],
+  };
+  const STATE_TEXT = { on: 'Світло є', off: 'Світла немає', maybe: 'Можливе відключення', unknown: 'Немає даних' };
+  const STATE_ICON = { on: 'bolt', off: 'power_off', maybe: 'help', unknown: 'remove' };
+  const DAYS_MINI = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Нд'];
+  const HALF_CODE = { on: '+', off: '-', maybe: '?', unknown: '.' };
+  const CODE_HALF = { '+': 'on', '-': 'off', '?': 'maybe' };
+
+  function fmtTime(min) {
+    return `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`;
+  }
+
+  // Non-breaking spaces keep a number with its unit when the text wraps.
+  function fmtDuration(min) {
+    const h = Math.floor(min / 60);
+    const m = min % 60;
+    if (!h) return `${m} хв`;
+    return m ? `${h} год ${m} хв` : `${h} год`;
+  }
+
+  function toHalves(hours) {
+    const out = [];
+    for (let h = 1; h <= 24; h++) out.push(...(SLOT_HALVES[hours?.[h]] || ['unknown', 'unknown']));
+    return out;
+  }
+
+  const encodeHalves = (halves) => halves.map((s) => HALF_CODE[s] || '.').join('');
+  const decodeHalves = (key) => Array.from(key, (ch) => CODE_HALF[ch] || 'unknown');
+
+  // Continuous periods of one state, in minutes from the start of the sequence.
+  function runs(halves) {
+    const res = [];
+    let start = 0;
+    for (let i = 1; i <= halves.length; i++) {
+      if (i === halves.length || halves[i] !== halves[start]) {
+        res.push({ state: halves[start], from: start * 30, to: i * 30 });
+        start = i;
+      }
+    }
+    return res;
+  }
+
+  const rangeText = (r) => `${fmtTime(r.from)}–${fmtTime(r.to)}`;
+
+  function outagesWord(n) {
+    const mod10 = n % 10;
+    const mod100 = n % 100;
+    return mod10 >= 1 && mod10 <= 4 && !(mod100 >= 11 && mod100 <= 14) ? 'відключення' : 'відключень';
+  }
+
+  function versionsWord(n) {
+    const mod10 = n % 10;
+    const mod100 = n % 100;
+    if (mod10 === 1 && mod100 !== 11) return 'версія';
+    if (mod10 >= 2 && mod10 <= 4 && !(mod100 >= 12 && mod100 <= 14)) return 'версії';
+    return 'версій';
+  }
+
+  // fact days are keyed by the unix timestamp of Kyiv midnight; re-key them by calendar date.
+  function daysByYmd(sched) {
+    const map = {};
+    for (const ts of Object.keys(sched?.days || {})) map[kyivParts(new Date(Number(ts) * 1000)).ymd] = sched.days[ts];
+    return map;
+  }
+
+  function daySchedule(sched, ymd) {
+    const fact = daysByYmd(sched)[ymd];
+    if (fact) return { source: 'fact', halves: toHalves(fact) };
+    const preset = sched?.preset?.[weekdayOfYmd(ymd)];
+    if (preset) return { source: 'preset', halves: toHalves(preset) };
+    return { source: 'none', halves: toHalves(null) };
+  }
+
+  function offSummary(halves) {
+    const offRuns = runs(halves).filter((r) => r.state === 'off');
+    return { offRuns, offMin: offRuns.reduce((sum, r) => sum + r.to - r.from, 0) };
+  }
+
+  // Current period and what comes next, looking into tomorrow only when it is published.
+  function periodModel(today, tomorrow, nowMin) {
+    const idx = Math.min(47, Math.floor(nowMin / 30));
+    const withTomorrow = tomorrow.source === 'fact';
+    const seq = withTomorrow ? today.halves.concat(tomorrow.halves) : today.halves;
+    const cur = seq[idx];
+    let start = idx;
+    while (start > 0 && seq[start - 1] === cur) start--;
+    let next = -1;
+    for (let i = idx + 1; i < seq.length; i++) {
+      if (seq[i] !== cur) { next = i; break; }
+    }
+    const all = runs(seq);
+    const curRun = all.findIndex((r) => idx * 30 >= r.from && idx * 30 < r.to);
+    const horizon = seq.length * 30;
+    return {
+      cur,
+      nowMin,
+      startMin: start * 30,
+      nextMin: next >= 0 ? next * 30 : null,
+      nextState: next >= 0 ? seq[next] : null,
+      withTomorrow,
+      // Periods after the next change.
+      events: all.slice(curRun + 2).map((r) => ({ at: r.from, to: r.to, state: r.state, openEnd: r.to === horizon })),
+    };
+  }
+
+  // Relative wording; a saved snapshot names tomorrow by its date, since it may be read days later.
+  const atClock = (min, c) => (min >= 1440 ? `${c.tomorrowWord} о ${fmtTime(min - 1440)}` : `о ${fmtTime(min)}`);
+  const fromClock = (min, c) => (min >= 1440 ? `${c.tomorrowWord} з ${fmtTime(min - 1440)}` : `з ${fmtTime(min)}`);
+  const eventTime = (min, c) => (min >= 1440 ? `${c.tomorrowWord} ${fmtTime(min - 1440)}` : fmtTime(min));
+
+  function nextText(m, c) {
+    if (m.nextMin == null) {
+      if (!m.withTomorrow) return 'Без змін до кінця доби';
+      return c.live ? 'Без змін до кінця завтрашнього дня' : `Без змін до кінця ${c.tomorrowWord}`;
+    }
+    switch (m.nextState) {
+      case 'off': return `Вимкнення ${atClock(m.nextMin, c)}`;
+      case 'on': return m.cur === 'off' ? `Увімкнення ${atClock(m.nextMin, c)}` : `Без відключень ${fromClock(m.nextMin, c)}`;
+      case 'maybe': return m.cur === 'off' ? `Можливе увімкнення ${atClock(m.nextMin, c)}` : `Можливе вимкнення ${atClock(m.nextMin, c)}`;
+      default: return `Немає даних ${fromClock(m.nextMin, c)}`;
+    }
+  }
+
+  function eventText(e, c) {
+    const what = { off: 'Вимкнення', on: 'Увімкнення', maybe: 'Можливе відключення', unknown: 'Немає даних' }[e.state];
+    // A period running into the end of the known schedule may continue past it.
+    let span = fmtDuration(e.to - e.at);
+    if (e.openEnd) span = e.to >= 2880 ? `до кінця ${c.live ? 'завтра' : c.tomorrowWord}` : 'до кінця доби';
+    return `${what} · ${span}`;
+  }
+
+  // Half-hours that became off and that stopped being off, as time ranges.
+  function offDiff(oldHalves, newHalves) {
+    const ranges = (mask) => runs(mask.map((v) => (v ? 'x' : '-'))).filter((r) => r.state === 'x').map(rangeText);
+    return {
+      added: ranges(newHalves.map((s, i) => s === 'off' && oldHalves[i] !== 'off')),
+      removed: ranges(newHalves.map((s, i) => s !== 'off' && oldHalves[i] === 'off')),
+    };
+  }
+
+  // "06.11.2026 12:18" -> 202611061218, comparable as a number.
+  function updateRank(text) {
+    const m = /^(\d{2})\.(\d{2})\.(\d{4})\s+(\d{2}):(\d{2})$/.exec(String(text || '').trim());
+    return m ? Number(m[3] + m[2] + m[1] + m[4] + m[5]) : 0;
+  }
+
+  // "07.11.2026 23:00" -> "07.11, 23:00".
+  function shortStamp(update) {
+    const m = /^(\d{2}\.\d{2})\.\d{4}\s+(\d{2}:\d{2})$/.exec(String(update || '').trim());
+    return m ? `${m[1]}, ${m[2]}` : update;
+  }
+
+  // ---------- Data ----------
+
+  // Keeps only what the page uses from the mirror response.
+  function trimMirror(json) {
+    return {
+      lastUpdated: json.lastUpdated || '',
+      lastUpdateStatus: json.lastUpdateStatus || null,
+      attention: json.attention?.text ? { text: String(json.attention.text) } : null,
+      fact: { update: json.fact?.update || '', data: json.fact?.data || {} },
+      preset: { data: json.preset?.data || {}, sch_names: json.preset?.sch_names || {} },
+    };
+  }
+
+  function isValidEntry(entry) {
+    return Boolean(entry && entry.json && entry.json.fact && entry.json.fact.data && entry.json.preset);
+  }
+
+  // The newest DTEK version wins; on equal versions, the later download.
+  function newer(a, b) {
+    if (!isValidEntry(b)) return isValidEntry(a) ? a : null;
+    if (!isValidEntry(a)) return b;
+    const ra = updateRank(a.json.fact.update);
+    const rb = updateRank(b.json.fact.update);
+    if (ra !== rb) return ra > rb ? a : b;
+    return (a.fetchedAt || 0) >= (b.fetchedAt || 0) ? a : b;
+  }
+
+  function groupSchedule(json, group) {
+    const days = {};
+    const data = json?.fact?.data || {};
+    for (const ts of Object.keys(data)) {
+      const slots = data[ts]?.[group];
+      if (slots) days[ts] = slots;
+    }
+    return { update: json?.fact?.update || '', days, preset: json?.preset?.data?.[group] || null };
+  }
+
+  function groupList(json) {
+    const names = json?.preset?.sch_names || {};
+    const keys = Object.keys(names).length ? Object.keys(names) : Object.keys(json?.preset?.data || {});
+    return keys.sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+  }
+
+  function mirrorStatusOf(json) {
+    const age = Date.now() - Date.parse(json.lastUpdated || '');
+    return json.lastUpdateStatus?.ok === false || !(age <= CONFIG.mirrorStaleMs) ? 'stale' : 'ok';
+  }
+
+  function errorText(e) {
+    if (e?.name === 'AbortError') return 'Час очікування вичерпано';
+    // fetch reports network failures (offline, DNS, blocked) as a TypeError.
+    if (e instanceof TypeError) return 'Немає зв’язку з GitHub';
+    return capitalize(e?.message || 'Помилка');
+  }
+
+  // ---------- History (port of android data/History.kt, kept per group in this browser) ----------
+
+  // Appends a version for every date whose half-hour states differ from the last recorded one.
+  function recordHistory() {
+    if (!state.json) return;
+    const all = store.get(KEY.history, {}) || {};
+    const oldest = addDaysYmd(kyivParts(new Date()).ymd, -CONFIG.historyDays);
+    const at = state.fetchedAt || Date.now();
+    let changed = false;
+    for (const group of groupList(state.json)) {
+      const sched = groupSchedule(state.json, group);
+      const list = Array.isArray(all[group]) ? all[group] : [];
+      const latest = {};
+      for (const e of list) if (!latest[e.date] || e.recordedAt >= latest[e.date].recordedAt) latest[e.date] = e;
+      const byDate = daysByYmd(sched);
+      for (const ymd of Object.keys(byDate).sort()) {
+        const key = encodeHalves(toHalves(byDate[ymd]));
+        if (latest[ymd]?.halves === key) continue;
+        list.push({ date: ymd, recordedAt: at, update: sched.update, halves: key });
+        changed = true;
+      }
+      const kept = list.filter((e) => e.date >= oldest && typeof e.halves === 'string' && e.halves.length === 48);
+      if (kept.length !== list.length) changed = true;
+      all[group] = kept;
+    }
+    if (changed) store.set(KEY.history, all);
+  }
+
+  // ---------- State ----------
+
+  const state = {
+    json: null,
+    fetchedAt: 0,
+    mirror: { status: 'idle', message: '', checkedAt: 0, lastUpdated: '' },
+    busy: false,
+    lastAttemptAt: 0,
+    group: CONFIG.defaultGroup,
+    theme: 'system',
+    route: 'main',
+    // Last rendered hero state; the shape animates in only when it changes.
+    heroState: null,
+  };
+
+  function viewContext(at, snapshot, liveUrl) {
+    const now = kyivParts(at);
+    const tomorrowYmd = addDaysYmd(now.ymd, 1);
+    return {
+      live: !snapshot,
+      at: at.getTime(),
+      now,
+      tomorrowYmd,
+      tomorrowWord: snapshot ? shortDayFmt.format(ymdToUtcDate(tomorrowYmd)) : 'завтра',
+      liveUrl: liveUrl || '',
+    };
+  }
+
+  // ---------- Views: shared pieces ----------
+
+  function appBar({ title, variants, nav, actions }) {
+    const navHtml = nav ? `<button class="icon-btn appbar__nav" type="button" data-act="back" aria-label="Назад" title="Назад">${icon('arrow_back')}</button>` : '';
+    return `<header class="appbar"><div class="appbar__row">${navHtml}
+      <div class="appbar__titles">
+        <h1 class="appbar__title">${esc(title)}</h1>
+        <p class="appbar__subtitle" data-fit="${esc(JSON.stringify(variants))}">${esc(variants[0])}</p>
+      </div>${actions ? `<div class="appbar__actions">${actions}</div>` : ''}</div></header>`;
+  }
+
+  // M3 Expressive loading indicator: the shape morphs through the standard sequence while turning.
+  function loaderHtml() {
+    const n = LOADING_SEQUENCE.length;
+    const dur = `${(n * 0.65).toFixed(2)}s`;
+    const keyTimes = Array.from({ length: n + 1 }, (_, i) => (i / n).toFixed(4)).join(';');
+    const splines = Array(n).fill('0.4 0 0.2 1').join(';');
+    const shapes = LOADING_SEQUENCE.concat(LOADING_SEQUENCE[0]).map((name) => SHAPE[name]).join(';');
+    const turns = Array.from({ length: n + 1 }, (_, i) => `${((720 * i) / n).toFixed(2)} 50 50`).join(';');
+    const timing = `dur="${dur}" repeatCount="indefinite" calcMode="spline" keyTimes="${keyTimes}" keySplines="${splines}"`;
+    return `<div class="icon-btn loader" role="progressbar" aria-label="Оновлення графіка"><svg viewBox="-13 -13 126 126" aria-hidden="true"><g>`
+      + `<animateTransform attributeName="transform" type="rotate" ${timing} values="${turns}"/>`
+      + `<path d="${SHAPE[LOADING_SEQUENCE[0]]}"><animate attributeName="d" ${timing} values="${shapes}"/></path>`
+      + '</g></svg></div>';
+  }
+
+  // lines: strings shown as separate paragraphs; action: trusted markup.
+  function noticeHtml(tone, iconName, title, lines, action) {
+    return `<div class="notice${tone ? ` notice--${tone}` : ''}" role="status">${icon(iconName)}
+      <div class="notice__body"><p class="notice__title">${esc(title)}</p>
+      ${lines.filter(Boolean).map((line) => `<p class="notice__text">${esc(line)}</p>`).join('')}
+      ${action ? `<div class="notice__action">${action}</div>` : ''}</div></div>`;
+  }
+
+  // One day as a row of segments, one per continuous period, with a 2px surface gap between them.
+  function stripHtml(halves, { nowMin, size, labels }) {
+    let html = '';
+    for (const r of runs(halves)) {
+      const cls = ['seg', `seg--${r.state}`];
+      if (nowMin != null && r.to <= nowMin) cls.push('seg--past');
+      let stops = '';
+      for (let h = Math.floor(r.from / 60) + 1; h * 60 < r.to; h++) {
+        stops += `<i class="seg__stop" style="left:${(((h * 60 - r.from) / (r.to - r.from)) * 100).toFixed(3)}%"></i>`;
+      }
+      const range = rangeText(r);
+      const dur = fmtDuration(r.to - r.from);
+      const body = labels
+        ? `<span class="seg__body" aria-hidden="true">${icon(STATE_ICON[r.state], 'seg__icon')}`
+          + `<span class="seg__text"><span class="seg__range">${range}</span><span class="seg__dur">${dur}</span></span></span>`
+        : '';
+      // Inner edges give up 1px each for the gap; the outer edges stay flush with the card content.
+      const left = (r.from / 1440) * 100;
+      const width = ((r.to - r.from) / 1440) * 100;
+      const insetL = r.from > 0 ? 1 : 0;
+      const insetR = r.to < 1440 ? 1 : 0;
+      html += `<div class="${cls.join(' ')}" style="left:calc(${left.toFixed(4)}% + ${insetL}px);width:calc(${width.toFixed(4)}% - ${insetL + insetR}px)"`
+        + ` role="listitem" aria-label="${esc(`${range}, ${STATE_TEXT[r.state]}, ${dur}`)}" data-tip="${esc(`${dur}|${range} · ${STATE_TEXT[r.state]}`)}">`
+        + `${stops}${body}</div>`;
+    }
+    const now = nowMin != null ? `<i class="strip__now" style="left:${((nowMin / 1440) * 100).toFixed(3)}%"></i>` : '';
+    return `<div class="strip strip--${size}" role="list">${html}${now}</div>`;
+  }
+
+  // Tick and label for every hour; the hour containing nowMin is emphasised.
+  function axisHtml(nowMin) {
+    const currentHour = nowMin == null ? -1 : Math.floor(nowMin / 60);
+    let ticks = '';
+    let labels = '';
+    for (let h = 0; h <= 24; h++) {
+      const pos = `left:${((h / 24) * 100).toFixed(4)}%`;
+      const tick = ['axis__tick'];
+      if (h % 6 === 0) tick.push('axis__tick--major');
+      else if (h % 2) tick.push('axis__tick--odd');
+      ticks += `<i class="${tick.join(' ')}" style="${pos}"></i>`;
+      const label = ['axis__label'];
+      if (h % 2) label.push('axis__label--odd');
+      if (h === currentHour) label.push('axis__label--now');
+      labels += `<span class="${label.join(' ')}" style="${pos}">${String(h).padStart(2, '0')}</span>`;
+    }
+    return `<div class="axis" aria-hidden="true"><div class="axis__ticks">${ticks}</div><div class="axis__labels">${labels}</div></div>`;
+  }
+
+  // ---------- Views: main screen ----------
+
+  function heroHtml(m, c) {
+    const cur = m ? m.cur : 'unknown';
+    const enter = c.live && state.heroState != null && state.heroState !== cur;
+    const overline = c.live ? 'Зараз' : `${dayMonth(c.now.ymd)} о ${fmtTime(c.now.minutes)}`;
+    let stateText = STATE_TEXT[cur];
+    if (!m && state.busy) stateText = 'Завантаження';
+    let html = `<section class="hero" data-state="${cur}">
+      <div class="hero__top">
+        <div class="hero__art${enter ? ' hero__art--enter' : ''}">
+          <svg class="hero__shape" viewBox="0 0 100 100" aria-hidden="true"><path d="${SHAPE[HERO_SHAPE[cur]]}"/></svg>
+          ${icon(STATE_ICON[cur], 'hero__icon')}
+        </div>
+        <div><p class="hero__overline">${esc(overline)}</p><h2 class="hero__state">${esc(stateText)}</h2></div>
+      </div>`;
+    if (!m) return `${html}</section>`;
+
+    html += `<div class="hero__next"><p class="hero__next-text">${esc(nextText(m, c))}</p>`;
+    if (c.live && m.nextMin != null) html += `<p class="hero__left">через ${fmtDuration(m.nextMin - m.nowMin)}</p>`;
+    html += '</div>';
+
+    const events = m.events.slice(0, 4);
+    if (events.length || !m.withTomorrow) {
+      html += '<p class="hero__label">Далі</p><div class="events">';
+      for (const e of events) html += eventRow(STATE_ICON[e.state], eventTime(e.at, c), eventText(e, c), true);
+      if (!m.withTomorrow) {
+        const text = c.live ? 'Графік на завтра ще не опубліковано' : `Графік на ${dayMonth(c.tomorrowYmd)} ще не опубліковано`;
+        html += eventRow('event_upcoming', null, text, false);
+      }
+      html += '</div>';
+    }
+
+    if (c.live && m.nextMin != null && cur !== 'unknown') {
+      const value = clamp01((m.nowMin - m.startMin) / (m.nextMin - m.startMin));
+      html += `<div class="wavy" data-value="${value.toFixed(4)}" role="progressbar" aria-label="Скільки минуло від поточного періоду"`
+        + ` aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(value * 100)}">`
+        + '<svg aria-hidden="true"><path class="wavy__track"/><path class="wavy__active"/><circle class="wavy__stop" r="2"/></svg></div>'
+        + `<div class="hero__range"><span>${fmtTime(m.startMin)}</span><span>${m.nextMin >= 1440 ? `завтра ${fmtTime(m.nextMin - 1440)}` : fmtTime(m.nextMin)}</span></div>`;
+    }
+    return `${html}</section>`;
+  }
+
+  function eventRow(iconName, time, text, tonal) {
+    return `<div class="event${tonal ? '' : ' event--plain'}">${icon(iconName)}`
+      + `${time ? `<span class="event__time">${esc(time)}</span>` : ''}<span class="event__text">${esc(text)}</span></div>`;
+  }
+
+  function noticesHtml(c) {
+    let html = '';
+    if (!c.live) {
+      const lines = ['Графік міг змінитися з того часу: цей перегляд не оновлюється сам.'];
+      lines.push(c.liveUrl
+        ? 'Актуальний графік — на сторінці за посиланням нижче.'
+        : 'Щоб бачити актуальний графік, відкрийте цей файл у браузері (Safari, Chrome).');
+      const when = `${stampFmt.format(new Date(c.at))} о ${fmtTime(c.now.minutes)}`;
+      const action = c.liveUrl ? `<a class="btn btn--tonal" href="${esc(c.liveUrl)}">Відкрити актуальний графік</a>` : '';
+      html += noticeHtml('', 'history', `Знімок на ${when}`, lines, action);
+    }
+    if (!state.json && !state.busy) {
+      html += noticeHtml('error', 'cloud_off', 'Не вдалося отримати графік',
+        ['Немає зв’язку з джерелом даних. Перевірте інтернет.'],
+        c.live ? '<button class="btn btn--tonal press" type="button" data-act="refresh">Спробувати ще раз</button>' : '');
+    }
+    if (state.json && state.mirror.status === 'stale') {
+      const at = state.json.lastUpdated ? clock(Date.parse(state.json.lastUpdated)) : '—';
+      html += noticeHtml('warning', 'history', 'Дзеркало давно не оновлювалося',
+        [`Останнє оновлення о ${at}. Графік на сайті ДТЕК міг змінитися.`],
+        `<a class="btn btn--filled press" href="${CONFIG.siteUrl}" target="_blank" rel="noopener">Звірити із сайтом ДТЕК</a>`);
+    }
+    const attention = state.json?.attention?.text;
+    if (attention) {
+      html += noticeHtml('', 'info', 'Повідомлення ДТЕК', attention.split(/\n+/).map((s) => s.trim()));
+    }
+    return html;
+  }
+
+  function totalsHtml(halves) {
+    const { offRuns, offMin } = offSummary(halves);
+    const onMin = halves.filter((s) => s === 'on').length * 30;
+    const offText = offMin ? `Без світла ${fmtDuration(offMin)} · ${offRuns.length} ${outagesWord(offRuns.length)}` : 'Без відключень';
+    let html = `<span class="total total--off">${icon('power_off')}${esc(offText)}</span>`;
+    if (onMin) html += `<span class="total total--on">${icon('bolt')}Зі світлом ${fmtDuration(onMin)}</span>`;
+    return html;
+  }
+
+  function chipsHtml(halves, nowMin) {
+    const items = runs(halves).filter((r) => r.state === 'off' || r.state === 'maybe');
+    if (!items.length) return '';
+    const chips = items.map((r) => {
+      const isNow = nowMin != null && nowMin >= r.from && nowMin < r.to;
+      const isPast = nowMin != null && nowMin >= r.to;
+      const dur = fmtDuration(r.to - r.from);
+      let meta = dur;
+      if (isNow) meta = `зараз · ще ${fmtDuration(r.to - nowMin)}`;
+      else if (isPast) meta = 'минуло';
+      else if (nowMin != null) meta = `${dur} · через ${fmtDuration(r.from - nowMin)}`;
+      const cls = ['chip'];
+      if (isNow) cls.push('chip--now');
+      if (isPast) cls.push('chip--past');
+      return `<span class="${cls.join(' ')}" data-s="${r.state}" role="listitem">${icon(STATE_ICON[r.state])}`
+        + `<span class="chip__time">${rangeText(r)}</span><span class="chip__meta">${meta}</span></span>`;
+    }).join('');
+    return `<div class="flow" role="list" aria-label="Відключення">${chips}</div>`;
+  }
+
+  function dayCardHtml(title, sub, day, nowMin, big) {
+    let html = `<section class="card"><div class="card__head"><h2 class="card__title">${esc(title)}</h2><span class="card__sub">${esc(sub)}</span></div>`;
+    if (day.source === 'fact') html += `<div class="flow">${totalsHtml(day.halves)}</div>`;
+    else if (day.source === 'preset') html += '<p class="note">Графік ще не опубліковано. Показано можливі відключення з тижневого графіка.</p>';
+    else html += '<p class="note">Даних на цей день немає.</p>';
+    html += `<div class="chart">${stripHtml(day.halves, { nowMin, size: big ? 'lg' : 'md', labels: true })}${axisHtml(nowMin)}</div>`;
+    if (day.source === 'fact') html += chipsHtml(day.halves, nowMin);
+    return `${html}</section>`;
+  }
+
+  function weekCardHtml(preset, todayWeekday, nowMin) {
+    let rows = '';
+    for (let d = 1; d <= 7; d++) {
+      const today = d === todayWeekday;
+      rows += `<div class="week__row"><span class="week__day${today ? ' week__day--today' : ''}">${DAYS_MINI[d - 1]}</span>`
+        + `${stripHtml(toHalves(preset[d]), { nowMin: today ? nowMin : null, size: 'sm', labels: false })}</div>`;
+    }
+    return `<section class="card"><div class="card__head"><h2 class="card__title">Тиждень</h2><span class="card__sub">можливі відключення</span></div>`
+      + `<div class="week">${rows}<div class="week__axis">${axisHtml(null)}</div></div></section>`;
+  }
+
+  function sourcesHtml(c) {
+    const m = state.mirror;
+    const mirrorClock = m.lastUpdated ? clock(Date.parse(m.lastUpdated)) : '—';
+    const checked = c.live && m.checkedAt ? ` · перевірено о ${clock(m.checkedAt)}` : '';
+    // A file saved during a refresh describes the data it carries, not the request in flight.
+    const status = !c.live && m.status === 'loading' && state.json ? mirrorStatusOf(state.json) : m.status;
+    const row = {
+      loading: ['sync', 'ink-muted', 'Оновлення…'],
+      ok: ['cloud_done', 'ink-success', `Дзеркало оновлено о ${mirrorClock}${checked}`],
+      stale: ['history', 'ink-warning', `Дзеркало давно не оновлювалося (${mirrorClock})`],
+      error: ['cloud_off', 'ink-error', m.message || 'Помилка'],
+    }[status] || ['cloud_off', 'ink-muted', 'Ще не перевірялося'];
+    return `<section class="sources"><h2 class="sources__title">Джерела даних</h2>
+      <div class="source">${icon(row[0], row[1])}<span class="source__body"><span class="source__title">Резерв: GitHub</span>`
+      + `<span class="source__text">${esc(row[2])}</span></span></div>
+      <a class="source press" href="${CONFIG.siteUrl}" target="_blank" rel="noopener">${icon('language', 'ink-muted')}`
+      + '<span class="source__body"><span class="source__title">Сайт ДТЕК</span>'
+      + '<span class="source__text">Відкрити, щоб звірити графік або перевірити адресу</span></span>'
+      + `${icon('open_in_browser', 'source__trail')}</a></section>`;
+  }
+
+  function mainHtml(c) {
+    const sched = state.json ? groupSchedule(state.json, state.group) : null;
+    let variants = [state.busy ? 'Завантаження графіка…' : 'Графік недоступний'];
+    if (sched) {
+      variants = sched.update
+        ? [`Графік від ${sched.update}`, `Графік від ${shortStamp(sched.update)}`, shortStamp(sched.update)]
+        : ['Графік отримано'];
+    }
+    let actions = '';
+    if (c.live) {
+      // The indicator takes the refresh button's place, so the title keeps the same width.
+      actions = (state.busy ? loaderHtml() : `<button class="icon-btn" type="button" data-act="refresh" aria-label="Оновити" title="Оновити">${icon('refresh')}</button>`)
+        + `<button class="icon-btn" type="button" data-act="history" aria-label="Історія змін" title="Історія змін">${icon('history')}</button>`
+        + `<a class="icon-btn" href="${CONFIG.siteUrl}" target="_blank" rel="noopener" aria-label="Відкрити сайт ДТЕК" title="Відкрити сайт ДТЕК">${icon('open_in_browser')}</a>`
+        + `<button class="icon-btn" type="button" data-act="settings" aria-label="Налаштування" title="Налаштування">${icon('settings')}</button>`;
+    }
+    let html = appBar({ title: `Група ${groupLabel(state.group)}`, variants, actions });
+    html += '<main class="list">';
+
+    let model = null;
+    let today = null;
+    let tomorrow = null;
+    if (sched) {
+      today = daySchedule(sched, c.now.ymd);
+      tomorrow = daySchedule(sched, c.tomorrowYmd);
+      model = periodModel(today, tomorrow, c.now.minutes);
+    }
+    // A snapshot opens with its own notice above everything else.
+    if (!c.live) html += noticesHtml(c);
+    html += heroHtml(model, c);
+    if (c.live) html += noticesHtml(c);
+    if (sched) {
+      const nowMin = c.live ? c.now.minutes : null;
+      const todayTitle = c.live ? 'Сьогодні' : capitalize(weekdayFmt.format(ymdToUtcDate(c.now.ymd)));
+      const tomorrowTitle = c.live ? 'Завтра' : capitalize(weekdayFmt.format(ymdToUtcDate(c.tomorrowYmd)));
+      html += dayCardHtml(todayTitle, c.live ? dateLabel(c.now.ymd) : dayMonth(c.now.ymd), today, nowMin, true);
+      html += dayCardHtml(tomorrowTitle, c.live ? dateLabel(c.tomorrowYmd) : dayMonth(c.tomorrowYmd), tomorrow, null, false);
+      if (sched.preset) html += weekCardHtml(sched.preset, c.live ? weekdayOfYmd(c.now.ymd) : 0, nowMin);
+    }
+    html += sourcesHtml(c);
+    return `${html}</main>`;
+  }
+
+  // ---------- Views: history ----------
+
+  function changeText(entry, previous) {
+    const halves = decodeHalves(entry.halves);
+    const { offMin } = offSummary(halves);
+    const total = offMin ? `без світла ${fmtDuration(offMin)}` : 'без відключень';
+    if (!previous) return `Перша версія · ${total}`;
+    const { added, removed } = offDiff(decodeHalves(previous.halves), halves);
+    const parts = [];
+    if (added.length) parts.push(`нові відключення ${added.join(', ')}`);
+    if (removed.length) parts.push(`скасовано ${removed.join(', ')}`);
+    // Only "possible" periods moved, so the off times themselves stayed the same.
+    if (!parts.length) parts.push('змінилися можливі відключення');
+    return `${capitalize(parts.join('; '))} · ${total}`;
+  }
+
+  function historyHtml(c) {
+    const head = appBar({ title: 'Історія змін', variants: [`Група ${groupLabel(state.group)} · зберігається ${CONFIG.historyDays} днів`], nav: true });
+    const list = (store.get(KEY.history, {}) || {})[state.group] || [];
+    if (!list.length) {
+      return `${head}<main class="list"><div class="empty">${icon('history')}<p class="empty__title">Історія поки порожня</p>`
+        + '<p class="empty__text">Кожна нова версія графіка зберігатиметься тут, у цьому браузері, щоразу, коли сторінка отримує оновлення.</p></div></main>';
+    }
+    const byDate = {};
+    for (const e of list) (byDate[e.date] = byDate[e.date] || []).push(e);
+    const relative = {
+      [c.now.ymd]: 'сьогодні',
+      [c.tomorrowYmd]: 'завтра',
+      [addDaysYmd(c.now.ymd, -1)]: 'вчора',
+    };
+    let html = `${head}<main class="list">`;
+    for (const date of Object.keys(byDate).sort().reverse()) {
+      const versions = byDate[date].sort((a, b) => a.recordedAt - b.recordedAt);
+      const n = versions.length;
+      html += `<section class="card hist"><div class="hist__head"><div class="hist__titles">`
+        + `<p class="hist__date">${esc(capitalize(dateLabel(date)))}</p><p class="hist__count">${n} ${versionsWord(n)}</p></div>`
+        + `${relative[date] ? `<span class="hist__rel">${relative[date]}</span>` : ''}</div>`;
+      // Newest first; each version is compared with the one published before it.
+      for (let i = n - 1; i >= 0; i--) {
+        const e = versions[i];
+        const latest = i === n - 1;
+        const when = `${receivedFmt.format(new Date(e.recordedAt))}, ${clock(e.recordedAt)}`;
+        html += `<div class="version${latest ? ' version--latest' : ''}"><div class="version__head">`
+          + `<p class="version__title">Отримано ${esc(when)}</p>${latest ? '<span class="version__latest">актуальна</span>' : ''}</div>`
+          + `${stripHtml(decodeHalves(e.halves), { nowMin: null, size: latest ? 'hist' : 'hist-sm', labels: false })}`
+          + `<p class="version__change">${esc(changeText(e, versions[i - 1]))}</p>`
+          + `${e.update ? `<p class="version__stamp">Версія ДТЕК від ${esc(e.update)}</p>` : ''}</div>`;
+      }
+      html += `${axisHtml(null)}</section>`;
+    }
+    return `${html}</main>`;
+  }
+
+  // ---------- Views: settings ----------
+
+  function toggleRow(options, selected, act, label) {
+    return `<div class="connected" role="radiogroup" aria-label="${esc(label)}">${options.map(([value, text]) =>
+      `<button class="toggle press" type="button" role="radio" aria-checked="${value === selected}" data-act="${act}" data-value="${esc(value)}">${esc(text)}</button>`).join('')}</div>`;
+  }
+
+  function settingsHtml() {
+    const head = appBar({ title: 'Налаштування', variants: ['Група, вигляд і файл'], nav: true });
+    const groups = state.json ? groupList(state.json) : [];
+    if (!groups.includes(state.group)) groups.unshift(state.group);
+    const rows = [];
+    for (let i = 0; i < groups.length; i += 6) rows.push(groups.slice(i, i + 6));
+    const groupPicker = rows.map((row) => toggleRow(row.map((g) => [g, groupLabel(g)]), state.group, 'group', 'Група')).join('');
+    const themePicker = toggleRow([['system', 'Як у системі'], ['light', 'Світла'], ['dark', 'Темна']], state.theme, 'theme', 'Тема');
+    return `${head}<main class="list">
+      <section class="section"><h2 class="section__title">Група</h2><div class="section__body">
+        <p class="section__text">Номер групи видно на сайті ДТЕК після введення адреси. Вибір зберігається в цьому браузері.</p>
+        <div class="picker">${groupPicker}</div>
+      </div></section>
+      <section class="section"><h2 class="section__title">Тема</h2><div class="section__body">${themePicker}</div></section>
+      <section class="section"><h2 class="section__title">Файл для перегляду</h2><div class="section__body">
+        <p class="section__text">Один HTML-файл із графіком на цю хвилину. У браузері він оновлюється сам, а Telegram на iPhone показує його як знімок, без оновлень.</p>
+        <div><button class="btn btn--tonal press" type="button" data-act="save">Зберегти HTML-файл</button></div>
+      </div></section>
+      <section class="section"><h2 class="section__title">Про сторінку</h2><div class="section__body">
+        <p class="section__text">Сповіщення про вимкнення й увімкнення працюють лише в Android-застосунку: сторінка в браузері не може надсилати їх у фоні.</p>
+        <p class="section__text">Дані: відкрите дзеркало <a href="${CONFIG.mirrorRepo}" target="_blank" rel="noopener">outage-data-ua</a>, яке кожні кілька хвилин копіює графік із сайту ДТЕК. Аварійні відключення окремого будинку тут не видно.</p>
+      </div></section>
+    </main>`;
+  }
+
+  // ---------- Render ----------
+
+  const app = document.getElementById('app');
+
+  function render() {
+    hideTip();
+    const c = viewContext(new Date(), false);
+    if (state.route === 'history') app.innerHTML = historyHtml(c);
+    else if (state.route === 'settings') app.innerHTML = settingsHtml();
+    else {
+      app.innerHTML = mainHtml(c);
+      state.heroState = app.querySelector('.hero')?.dataset.state || null;
+    }
+    document.title = `Світло · група ${groupLabel(state.group)}`;
+    fitSubtitles();
+    startWavy();
+  }
+
+  // Shows the first subtitle variant that fits on one line, as the app's FitText does.
+  function fitSubtitles() {
+    for (const el of app.querySelectorAll('[data-fit]')) {
+      let variants;
+      try { variants = JSON.parse(el.dataset.fit); } catch { continue; }
+      for (const v of variants) {
+        el.textContent = v;
+        if (el.scrollWidth <= el.clientWidth + 0.5) break;
+      }
+    }
+  }
+
+  // ---------- Wavy progress ----------
+
+  const reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  let wavyFrame = 0;
+
+  function drawWavy(el, t) {
+    const svg = el.firstElementChild;
+    const w = el.clientWidth;
+    if (!svg || !w) return;
+    const STROKE = 4;
+    const GAP = 4;
+    const WAVE = 32;
+    const MID = 5;
+    const v = clamp01(Number(el.dataset.value) || 0);
+    // The wave flattens near both ends, as in M3.
+    const amp = v > 0.1 && v < 0.95 ? 3 : 0;
+    // The wave travels one wavelength per second.
+    const phase = (t / 1000) * 2 * Math.PI;
+    const end = v * w;
+    let d = '';
+    if (end >= STROKE) {
+      const x1 = end - STROKE / 2;
+      for (let x = STROKE / 2; ; x += 2) {
+        const xx = Math.min(x, x1);
+        const y = MID + amp * Math.sin((2 * Math.PI * xx) / WAVE - phase);
+        d += `${d ? 'L' : 'M'}${xx.toFixed(1)} ${y.toFixed(2)}`;
+        if (xx >= x1) break;
+      }
+    }
+    svg.querySelector('.wavy__active').setAttribute('d', d);
+    const ts = end + GAP + STROKE / 2;
+    const te = w - STROKE / 2;
+    svg.querySelector('.wavy__track').setAttribute('d', te > ts ? `M${ts.toFixed(1)} ${MID}L${te.toFixed(1)} ${MID}` : '');
+    const stop = svg.querySelector('.wavy__stop');
+    stop.setAttribute('cx', te.toFixed(1));
+    stop.setAttribute('cy', String(MID));
+    stop.style.display = te > ts + STROKE ? '' : 'none';
+  }
+
+  function wavyLoop(t) {
+    wavyFrame = 0;
+    const el = app.querySelector('.wavy');
+    if (!el || document.hidden) return;
+    const still = Boolean(reduceMotion?.matches);
+    drawWavy(el, still ? 0 : t);
+    if (!still) wavyFrame = requestAnimationFrame(wavyLoop);
+  }
+
+  function startWavy() {
+    if (!wavyFrame) wavyFrame = requestAnimationFrame(wavyLoop);
+  }
+
+  // ---------- Snackbar and tooltip ----------
+
+  const snackbar = document.getElementById('snackbar');
+  let snackTimer = 0;
+
+  function toast(text) {
+    if (!text) return;
+    snackbar.textContent = text;
+    snackbar.hidden = false;
+    clearTimeout(snackTimer);
+    requestAnimationFrame(() => snackbar.classList.add('snackbar--show'));
+    snackTimer = setTimeout(() => {
+      snackbar.classList.remove('snackbar--show');
+      snackTimer = setTimeout(() => { snackbar.hidden = true; }, 300);
+    }, 4000);
+  }
+
+  const tip = document.createElement('div');
+  tip.className = 'tip';
+  tip.setAttribute('role', 'tooltip');
+  tip.hidden = true;
+  tip.innerHTML = '<span class="tip__value"></span><span class="tip__label"></span>';
+  document.body.appendChild(tip);
+  let tipTimer = 0;
+
+  function showTip(seg, x, autoHide) {
+    const [value, label] = (seg.dataset.tip || '').split('|');
+    tip.firstElementChild.textContent = value || '';
+    tip.lastElementChild.textContent = label || '';
+    tip.hidden = false;
+    const r = seg.getBoundingClientRect();
+    const half = tip.offsetWidth / 2;
+    const cx = x == null ? r.left + r.width / 2 : x;
+    tip.style.left = `${Math.min(window.innerWidth - half - 8, Math.max(half + 8, cx))}px`;
+    tip.style.top = `${r.top}px`;
+    clearTimeout(tipTimer);
+    if (autoHide) tipTimer = setTimeout(hideTip, 2500);
+  }
+
+  function hideTip() {
+    clearTimeout(tipTimer);
+    tip.hidden = true;
+  }
+
+  // ---------- Data loading ----------
+
+  async function load(manual) {
+    if (state.busy) {
+      if (manual) toast('Оновлення вже триває');
+      return;
+    }
+    state.busy = true;
+    state.lastAttemptAt = Date.now();
+    state.mirror = { ...state.mirror, status: 'loading' };
+    if (state.route === 'main') render();
+    let message = '';
+    try {
+      const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), CONFIG.fetchTimeoutMs) : 0;
+      let res;
+      try {
+        // Query string bypasses HTTP caches; the CDN still caches for about 5 minutes.
+        res = await fetch(`${CONFIG.mirrorUrl}?t=${Date.now()}`, { cache: 'no-store', signal: ctrl?.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      let raw;
+      try { raw = await res.json(); } catch { throw new Error('неочікуваний формат даних'); }
+      if (!raw?.fact?.data || !raw?.preset) throw new Error('неочікуваний формат даних');
+
+      const fresh = { json: trimMirror(raw), fetchedAt: Date.now() };
+      const previousUpdate = state.json?.fact.update || '';
+      // The CDN may briefly serve an older version; the newest one is kept.
+      if (newer(fresh, state.json ? { json: state.json, fetchedAt: state.fetchedAt } : null) === fresh) {
+        state.json = fresh.json;
+        state.fetchedAt = fresh.fetchedAt;
+        store.set(KEY.cache, fresh);
+      }
+      if (!groupList(state.json).includes(state.group)) state.group = CONFIG.defaultGroup;
+      state.mirror = { status: mirrorStatusOf(fresh.json), message: '', checkedAt: fresh.fetchedAt, lastUpdated: fresh.json.lastUpdated };
+      recordHistory();
+      message = previousUpdate && previousUpdate !== state.json.fact.update ? `Новий графік від ${state.json.fact.update}` : 'Графік оновлено';
+    } catch (e) {
+      state.mirror = { status: 'error', message: errorText(e), checkedAt: Date.now(), lastUpdated: state.mirror.lastUpdated };
+      message = state.json ? 'Не вдалося оновити, показано збережений графік' : 'Не вдалося отримати графік';
+    } finally {
+      state.busy = false;
+      render();
+      if (manual) toast(message);
+    }
+  }
+
+  // ---------- Saved file ----------
+
+  // One self-contained file: the page, its data and a pre-rendered copy. Viewers that run no
+  // scripts (Telegram on iPhone opens files in Quick Look) show the copy; browsers run the page.
+  function snapshotHtml(at) {
+    const liveUrl = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : '';
+    const c = viewContext(at, true, liveUrl);
+    const doc = TEMPLATE.cloneNode(true);
+    doc.className = 'no-js';
+    doc.removeAttribute('data-theme');
+    const payload = { json: state.json, fetchedAt: state.fetchedAt, savedAt: at.getTime(), group: state.group, liveUrl };
+    // Escaping "<" keeps a closing script tag out of the embedded JSON.
+    doc.querySelector('#snapshot-data').textContent = JSON.stringify(payload).replace(/</g, '\\u003c');
+    doc.querySelector('#app').innerHTML = `<div class="nojs">${mainHtml(c)}</div>`;
+    doc.querySelector('title').textContent = `Світло · група ${groupLabel(state.group)} · знімок ${stampFmt.format(at)} ${fmtTime(c.now.minutes)}`;
+    return `<!doctype html>\n${doc.outerHTML}\n`;
+  }
+
+  function saveFile() {
+    if (!state.json) {
+      toast('Спершу дочекайтеся графіка');
+      return;
+    }
+    const at = new Date();
+    const c = viewContext(at, true);
+    const name = `Світло ${groupLabel(state.group)} — ${stampFmt.format(at)} ${fmtTime(c.now.minutes).replace(':', '-')}.html`;
+    const url = URL.createObjectURL(new Blob([snapshotHtml(at)], { type: 'text/html;charset=utf-8' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 2000);
+    toast('Файл збережено. Його можна надіслати в Telegram');
+  }
+
+  // ---------- Navigation and settings ----------
+
+  // Screens live in the hash, so the system back gesture and the browser's back button work.
+  // navDepth is 1 only when the current screen was opened from the main screen in this session.
+  let navDepth = 0;
+  let mainScroll = 0;
+
+  function routeFromHash() {
+    const h = location.hash.replace(/^#/, '');
+    return h === 'history' || h === 'settings' ? h : 'main';
+  }
+
+  function go(route) {
+    mainScroll = window.scrollY;
+    navDepth = 1;
+    location.hash = route;
+  }
+
+  function back() {
+    if (navDepth === 1) {
+      history.back();
+      return;
+    }
+    try {
+      history.replaceState(null, '', location.pathname + location.search);
+      onRoute();
+    } catch {
+      location.hash = '';
+    }
+  }
+
+  function onRoute() {
+    const route = routeFromHash();
+    if (route === state.route) return;
+    state.route = route;
+    if (route === 'main') navDepth = 0;
+    render();
+    window.scrollTo(0, route === 'main' ? mainScroll : 0);
+  }
+
+  function setGroup(group) {
+    if (!group || group === state.group) return;
+    state.group = group;
+    state.heroState = null;
+    store.set(KEY.group, group);
+    render();
+  }
+
+  function applyTheme() {
+    const de = document.documentElement;
+    if (state.theme === 'light' || state.theme === 'dark') de.setAttribute('data-theme', state.theme);
+    else de.removeAttribute('data-theme');
+    const systemDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)').matches : false;
+    const dark = state.theme === 'dark' || (state.theme !== 'light' && systemDark);
+    for (const meta of document.querySelectorAll('meta[name="theme-color"]')) meta.setAttribute('content', dark ? '#15130D' : '#FFF9ED');
+  }
+
+  function setTheme(theme) {
+    state.theme = theme === 'light' || theme === 'dark' ? theme : 'system';
+    store.set(KEY.theme, state.theme);
+    applyTheme();
+    render();
+  }
+
+  // ?g=3.1 in a shared link selects the group.
+  function groupFromQuery() {
+    try {
+      const v = new URLSearchParams(location.search).get('g');
+      if (v && /^\d+\.\d+$/.test(v)) return `GPV${v}`;
+      if (v && /^GPV\d+\.\d+$/i.test(v)) return v.toUpperCase();
+    } catch { /* URLSearchParams unavailable */ }
+    return null;
+  }
+
+  function readEmbedded() {
+    try {
+      const v = JSON.parse(document.getElementById('snapshot-data')?.textContent || 'null');
+      return isValidEntry(v) ? v : null;
+    } catch { return null; }
+  }
+
+  // ---------- Events ----------
+
+  app.addEventListener('click', (e) => {
+    const target = e.target.closest('[data-act]');
+    if (target) {
+      const act = target.dataset.act;
+      if (act === 'refresh') load(true);
+      else if (act === 'history' || act === 'settings') go(act);
+      else if (act === 'back') back();
+      else if (act === 'group') setGroup(target.dataset.value);
+      else if (act === 'theme') setTheme(target.dataset.value);
+      else if (act === 'save') saveFile();
+      return;
+    }
+    const seg = e.target.closest('.seg');
+    if (seg) showTip(seg, e.clientX, true);
+    else hideTip();
+  });
+  app.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const seg = e.target.closest('.seg');
+    if (seg) showTip(seg, e.clientX, false);
+    else hideTip();
+  });
+  app.addEventListener('pointerleave', hideTip);
+  window.addEventListener('scroll', hideTip, { passive: true });
+
+  window.addEventListener('hashchange', onRoute);
+  let resizeTimer = 0;
+  window.addEventListener('resize', () => {
+    hideTip();
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(fitSubtitles, 100);
+  });
+
+  function onVisible() {
+    if (document.hidden) return;
+    render();
+    if (Date.now() - state.lastAttemptAt >= CONFIG.refreshMs) load(false);
+  }
+  document.addEventListener('visibilitychange', onVisible);
+  // A page restored from the back-forward cache has a stale clock and data.
+  window.addEventListener('pageshow', (e) => { if (e.persisted) onVisible(); });
+  window.addEventListener('online', () => load(false));
+  if (window.matchMedia) {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const onScheme = () => applyTheme();
+    if (mq.addEventListener) mq.addEventListener('change', onScheme);
+    else if (mq.addListener) mq.addListener(onScheme);
+  }
+
+  // The countdown and the current-time line follow the clock; ticks land on minute boundaries.
+  function scheduleTick() {
+    setTimeout(() => {
+      if (!document.hidden) {
+        if (state.route === 'main') render();
+        if (Date.now() - state.lastAttemptAt >= CONFIG.refreshMs) load(false);
+      }
+      scheduleTick();
+    }, 60000 - (Date.now() % 60000) + 250);
+  }
+
+  // ---------- Start ----------
+
+  state.theme = store.get(KEY.theme, 'system');
+  if (state.theme !== 'light' && state.theme !== 'dark') state.theme = 'system';
+  applyTheme();
+
+  const embedded = readEmbedded();
+  state.group = groupFromQuery() || store.get(KEY.group, null) || embedded?.group || CONFIG.defaultGroup;
+  const initial = newer(store.get(KEY.cache, null), embedded ? { json: embedded.json, fetchedAt: embedded.fetchedAt } : null);
+  if (initial) {
+    state.json = initial.json;
+    state.fetchedAt = initial.fetchedAt || 0;
+    state.mirror = { status: mirrorStatusOf(initial.json), message: '', checkedAt: state.fetchedAt, lastUpdated: initial.json.lastUpdated || '' };
+    recordHistory();
+  }
+  state.route = routeFromHash();
+
+  window.__svitloStarted = true;
+  render();
+  load(false);
+  scheduleTick();
+})();
+</script>
+</body>
+</html>
