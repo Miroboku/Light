@@ -35,10 +35,3 @@ Android-застосунок із нативним віджетом на поч�
 - Резервне джерело та тижневі графіки: відкрите дзеркало **[Baskerville42/outage-data-ua](https://github.com/Baskerville42/outage-data-ua)** (`data/kyiv.json`).
 
 > Зверніть увагу: графік відображає планові погодинні відключення по підчергах. Локальні аварійні відключення окремого будинку в ньому не відображаються.
-
-## Збірка з вихідного коду
-```bash
-cd android
-gradle testDebugUnitTest assembleRelease
-```
-Зібраний файл з’явиться у `android/app/build/outputs/apk/release/app-release.apk`.
