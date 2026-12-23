@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Світло</string>
+    <string name="widget_name">Світло · Київ</string>
+    <string name="widget_description">Графік відключень електроенергії ДТЕК Київ</string>
+    <string name="widget_timeline_desc">Графік відключень на сьогодні</string>
+    <string name="refresh">Оновити</string>
+</resources>
