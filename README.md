@@ -1,9 +1,6 @@
-# Світло · Київ (форк Swiftlyx/Light з Android-застосунком та віджетом)
+# Світло · Київ (Android + віджет)
 
-> **Авторство та права:**
-> Це форк оригінального проєкту **[Swiftlyx/Light](https://github.com/Swiftlyx/Light)**, створеного **[@Swiftlyx](https://github.com/Swiftlyx)**.
-> Усі права на оригінальну ідею, дизайн **Material You (Material 3 Expressive)** у палітрі ДТЕК, кольорову схему, логіку розрахунку графіків та оригінальну вебверсію (`index.html`) повністю належать автору **[@Swiftlyx](https://github.com/Swiftlyx)**.
-> Оригінальний файл `index.html` збережено без змін. У цьому форку додано Android-застосунок із нативним віджетом (`android/`), адаптований для **м. Києва (ДТЕК Київські електромережі)**.
+> Форк **[Swiftlyx/Light](https://github.com/Swiftlyx/Light)** — усі права на оригінальний проєкт і дизайн належать **[@Swiftlyx](https://github.com/Swiftlyx)**. У цьому форку додано Android-застосунок із віджетом для Києва (`android/`).
 
 ## Скріншоти
 <p align="center">
