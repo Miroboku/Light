@@ -73,6 +73,8 @@ object MirrorParser {
             }
         }
 
+        val directSource = root.optBoolean("directSource", false)
+
         return MirrorData(
             lastUpdatedIso = lastUpdatedIso,
             lastUpdatedEpochMs = lastUpdatedMs,
@@ -81,8 +83,65 @@ object MirrorParser {
             factUpdate = factUpdate,
             factDays = factDays,
             presetDays = presetDays,
-            schNames = schNames
+            schNames = schNames,
+            directSource = directSource
         )
+    }
+
+    fun serialize(data: MirrorData): String {
+        val root = JSONObject()
+        root.put("lastUpdated", data.lastUpdatedIso)
+        root.put("directSource", data.directSource)
+        if (data.lastUpdateOk != null) {
+            root.put("lastUpdateStatus", JSONObject().put("ok", data.lastUpdateOk))
+        }
+        if (!data.attentionText.isNullOrBlank()) {
+            root.put("attention", JSONObject().put("text", data.attentionText))
+        }
+
+        val factDataObj = JSONObject()
+        for ((ts, groupMap) in data.factDays) {
+            val dayObj = JSONObject()
+            for ((group, hours) in groupMap) {
+                dayObj.put(group, serializeHourMap(hours))
+            }
+            factDataObj.put(ts.toString(), dayObj)
+        }
+        root.put(
+            "fact",
+            JSONObject()
+                .put("update", data.factUpdate)
+                .put("data", factDataObj)
+        )
+
+        val presetDataObj = JSONObject()
+        for ((group, weekMap) in data.presetDays) {
+            val weekObj = JSONObject()
+            for ((dayNum, hours) in weekMap) {
+                weekObj.put(dayNum.toString(), serializeHourMap(hours))
+            }
+            presetDataObj.put(group, weekObj)
+        }
+        val schNamesObj = JSONObject()
+        for ((k, v) in data.schNames) {
+            schNamesObj.put(k, v)
+        }
+        root.put(
+            "preset",
+            JSONObject()
+                .put("data", presetDataObj)
+                .put("sch_names", schNamesObj)
+        )
+
+        return root.toString()
+    }
+
+    private fun serializeHourMap(hours: Map<Int, String>): JSONObject {
+        val obj = JSONObject()
+        for ((h, code) in hours) {
+            obj.put(h.toString(), code)
+        }
+        return obj
     }
 
     private fun parseHourMap(obj: JSONObject): Map<Int, String> {

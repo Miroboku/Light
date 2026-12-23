@@ -185,4 +185,76 @@ class ScheduleMathTest {
             parsedBody!!.apkUrl
         )
     }
+
+    @Test
+    fun yasnoApi_parsesScheduleAppliesAndHalfHours() {
+        val sample = """
+            {
+              "1.1": {
+                "today": {
+                  "slots": [
+                    {"start": 0, "end": 30, "type": "NotPlanned"},
+                    {"start": 30, "end": 300, "type": "Definite"},
+                    {"start": 300, "end": 1350, "type": "NotPlanned"},
+                    {"start": 1350, "end": 1440, "type": "Definite"}
+                  ],
+                  "date": "2026-12-23T00:00:00+02:00",
+                  "status": "ScheduleApplies"
+                },
+                "tomorrow": {
+                  "slots": [],
+                  "date": "2026-12-24T00:00:00+02:00",
+                  "status": "WaitingForSchedule"
+                },
+                "updatedOn": "2026-12-23T11:30:00+00:00"
+              }
+            }
+        """.trimIndent()
+        val payload = YasnoApi.parsePlannedOutages(sample, fetchedAtMs = 1798025400000L)
+        assertTrue(!payload.emergencyShutdowns)
+        assertEquals(1, payload.factDays.size)
+        val hours = payload.factDays.values.first()["GPV1.1"]
+        assertNotNull(hours)
+        assertEquals("second", hours!![1])
+        assertEquals("no", hours[2])
+        assertEquals("yes", hours[6])
+        assertEquals("second", hours[23])
+        assertEquals("no", hours[24])
+    }
+
+    @Test
+    fun yasnoApi_detectsEmergencyShutdowns() {
+        val sample = """
+            {
+              "1.1": {
+                "today": {"slots": [], "date": "2026-12-23T00:00:00+02:00", "status": "EmergencyShutdowns"},
+                "tomorrow": {"slots": [], "date": "2026-12-24T00:00:00+02:00", "status": "EmergencyShutdowns"},
+                "updatedOn": "2026-12-23T06:00:00+00:00"
+              }
+            }
+        """.trimIndent()
+        val payload = YasnoApi.parsePlannedOutages(sample)
+        assertTrue(payload.emergencyShutdowns)
+        assertTrue(payload.factDays.isEmpty())
+    }
+
+    @Test
+    fun mirrorParser_serializeRoundTripsDirectSource() {
+        val original = MirrorData(
+            lastUpdatedIso = "2026-12-23T12:00:00Z",
+            lastUpdatedEpochMs = 1798027200000L,
+            lastUpdateOk = true,
+            attentionText = "Тестове повідомлення",
+            factUpdate = "23.12.2026 14:00",
+            factDays = mapOf(1797976800L to mapOf("GPV1.1" to mapOf(1 to "yes", 2 to "no"))),
+            presetDays = mapOf("GPV1.1" to mapOf(1 to mapOf(1 to "yes"))),
+            schNames = mapOf("GPV1.1" to "Черга 1.1"),
+            directSource = true
+        )
+        val parsed = MirrorParser.parse(MirrorParser.serialize(original))
+        assertEquals(original.factUpdate, parsed.factUpdate)
+        assertEquals(original.attentionText, parsed.attentionText)
+        assertEquals(true, parsed.directSource)
+        assertEquals("no", parsed.factDays[1797976800L]?.get("GPV1.1")?.get(2))
+    }
 }

@@ -1036,11 +1036,28 @@ fun WeekCard(
 @Composable
 fun SourcesSection(
     mirror: MirrorUiState,
+    onRefresh: () -> Unit,
     onOpenDtek: () -> Unit
 ) {
     val colors = LocalSvitloColors.current
     val mirrorClock = ScheduleMath.fmtClock(mirror.lastUpdatedMs)
-    val checkedSuffix = if (mirror.checkedAtMs > 0L) " · перевірено о ${ScheduleMath.fmtClock(mirror.checkedAtMs)}" else ""
+    val checkedAt = if (mirror.checkedAtMs > 0L) ScheduleMath.fmtClock(mirror.checkedAtMs) else ""
+    val checkedSuffix = if (checkedAt.isNotEmpty()) " · перевірено о $checkedAt" else ""
+
+    val (directIcon, directTint, directText) = when (mirror.directStatus) {
+        MirrorStatus.LOADING -> Triple(SvitloPaths.SYNC, colors.onSurfaceVariant, "Оновлення напряму…")
+        MirrorStatus.OK -> Triple(
+            SvitloPaths.CLOUD_DONE,
+            colors.success,
+            if (checkedAt.isNotEmpty()) "Прямі дані · перевірено о $checkedAt" else "Прямі дані отримано"
+        )
+        MirrorStatus.ERROR -> Triple(
+            SvitloPaths.CLOUD_OFF,
+            colors.warning,
+            mirror.directMessage.ifBlank { "Тимчасово недоступно · використовується резерв" }
+        )
+        else -> Triple(SvitloPaths.CLOUD_OFF, colors.onSurfaceVariant, "Натисніть, щоб оновити напряму")
+    }
 
     val (iconPath, iconTint, statusText) = when (mirror.status) {
         MirrorStatus.LOADING -> Triple(SvitloPaths.SYNC, colors.onSurfaceVariant, "Оновлення…")
@@ -1063,6 +1080,24 @@ fun SourcesSection(
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp, bottomStart = 4.dp, bottomEnd = 4.dp))
                 .background(colors.surfaceContainer)
+                .clickable(onClick = onRefresh)
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            SymbolIcon(pathData = directIcon, tint = directTint, size = 24.dp)
+            Column(modifier = Modifier.weight(1f)) {
+                Text(text = "ДТЕК / YASNO напряму", color = colors.onSurface, fontSize = 16.sp, lineHeight = 24.sp)
+                Text(text = directText, color = colors.onSurfaceVariant, fontSize = 14.sp, lineHeight = 20.sp)
+            }
+            SymbolIcon(pathData = SvitloPaths.REFRESH, tint = colors.onSurfaceVariant, size = 22.dp)
+        }
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(4.dp))
+                .background(colors.surfaceContainer)
+                .clickable(onClick = onRefresh)
                 .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(16.dp)
@@ -1087,7 +1122,7 @@ fun SourcesSection(
             Column(modifier = Modifier.weight(1f)) {
                 Text(text = "Сайт ДТЕК Київ", color = colors.onSurface, fontSize = 16.sp, lineHeight = 24.sp)
                 Text(
-                    text = "Відкрити, щоб звірити графік або перевірити адресу",
+                    text = "Відкрити вебсторінку (необов’язково)",
                     color = colors.onSurfaceVariant,
                     fontSize = 14.sp,
                     lineHeight = 20.sp

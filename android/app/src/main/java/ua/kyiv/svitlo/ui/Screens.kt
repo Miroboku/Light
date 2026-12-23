@@ -7,6 +7,7 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -34,6 +35,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -43,6 +45,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.launch
 import ua.kyiv.svitlo.data.AppThemeMode
 import ua.kyiv.svitlo.data.Config
 import ua.kyiv.svitlo.data.HistoryVersion
@@ -259,17 +262,17 @@ fun MainScreen(
                     }
                 }
 
-                if (data != null && mirror.status == MirrorStatus.STALE) {
+                if (data != null && mirror.directStatus != MirrorStatus.OK && mirror.status == MirrorStatus.STALE) {
                     item(key = "notice_stale") {
                         val at = ScheduleMath.fmtClock(data.lastUpdatedEpochMs)
                         NoticeCard(
                             tone = NoticeTone.WARNING,
                             iconPath = SvitloPaths.HISTORY,
-                            title = "Дзеркало давно не оновлювалося",
-                            lines = listOf("Останнє оновлення о $at. Графік на сайті ДТЕК міг змінитися."),
-                            actionLabel = "Звірити із сайтом ДТЕК",
+                            title = "Дані давно не оновлювалися",
+                            lines = listOf("Останнє оновлення о $at. Натисніть кнопку нижче, щоб оновити напряму з ДТЕК / YASNO."),
+                            actionLabel = "Оновити зараз",
                             filledAction = true,
-                            onAction = onOpenDtek
+                            onAction = onRefresh
                         )
                     }
                 }
@@ -335,7 +338,11 @@ fun MainScreen(
                 }
 
                 item(key = "sources") {
-                    SourcesSection(mirror = mirror, onOpenDtek = onOpenDtek)
+                    SourcesSection(
+                        mirror = mirror,
+                        onRefresh = onRefresh,
+                        onOpenDtek = onOpenDtek
+                    )
                 }
 
                 item(key = "bottom_inset") {
@@ -587,12 +594,198 @@ fun SettingsScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             item(key = "address_section") {
-                SettingsSection(title = "Адреса") {
+                val scope = androidx.compose.runtime.rememberCoroutineScope()
+                var streetQuery by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf("") }
+                var streets by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<List<ua.kyiv.svitlo.data.YasnoStreet>>(emptyList()) }
+                var selectedStreet by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<ua.kyiv.svitlo.data.YasnoStreet?>(null) }
+                var houseQuery by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf("") }
+                var houses by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<List<ua.kyiv.svitlo.data.YasnoHouse>>(emptyList()) }
+                var lookupStatus by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<String?>(null) }
+                var lookupBusy by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+
+                SettingsSection(title = "Адреса (Київ)") {
                     Text(
-                        text = "Вкажіть вашу адресу або назву (наприклад, «Дім» чи вулицю й будинок). Вона відображатиметься в шапці застосунку та на віджеті.",
+                        text = "Знайдіть свою вулицю й будинок — застосунок сам визначить підчергу ДТЕК Київ без переходу на сайт. Або просто введіть підпис вручну нижче.",
                         color = colors.onSurfaceVariant,
                         fontSize = 14.sp,
                         lineHeight = 20.sp
+                    )
+                    OutlinedTextField(
+                        value = streetQuery,
+                        onValueChange = { q ->
+                            streetQuery = q
+                            selectedStreet = null
+                            houses = emptyList()
+                            houseQuery = ""
+                            lookupStatus = null
+                            if (q.trim().length >= 2) {
+                                scope.launch {
+                                    kotlinx.coroutines.delay(280)
+                                    if (streetQuery == q) {
+                                        lookupBusy = true
+                                        ua.kyiv.svitlo.data.YasnoApi.searchStreets(q)
+                                            .onSuccess { streets = it.take(6) }
+                                            .onFailure { streets = emptyList() }
+                                        lookupBusy = false
+                                    }
+                                }
+                            } else {
+                                streets = emptyList()
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                        singleLine = true,
+                        shape = RoundedCornerShape(16.dp),
+                        placeholder = {
+                            Text(
+                                text = "Пошук вулиці в Києві…",
+                                color = colors.onSurfaceVariant.copy(alpha = 0.65f)
+                            )
+                        },
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedTextColor = colors.onSurface,
+                            unfocusedTextColor = colors.onSurface,
+                            focusedBorderColor = colors.primary,
+                            unfocusedBorderColor = colors.outlineVariant,
+                            cursorColor = colors.primary,
+                            focusedContainerColor = colors.surfaceContainer,
+                            unfocusedContainerColor = colors.surfaceContainer
+                        )
+                    )
+
+                    if (streets.isNotEmpty() && selectedStreet == null) {
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            for (street in streets) {
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .clip(RoundedCornerShape(12.dp))
+                                        .background(colors.surfaceContainerHigh)
+                                        .clickable {
+                                            selectedStreet = street
+                                            streetQuery = street.name
+                                            streets = emptyList()
+                                            houseQuery = ""
+                                            houses = emptyList()
+                                            lookupStatus = null
+                                        }
+                                        .padding(horizontal = 14.dp, vertical = 10.dp)
+                                ) {
+                                    Text(
+                                        text = street.name,
+                                        color = colors.onSurface,
+                                        fontSize = 14.sp
+                                    )
+                                }
+                            }
+                        }
+                    }
+
+                    val activeStreet = selectedStreet
+                    if (activeStreet != null) {
+                        OutlinedTextField(
+                            value = houseQuery,
+                            onValueChange = { q ->
+                                houseQuery = q
+                                lookupStatus = null
+                                if (q.trim().isNotEmpty()) {
+                                    scope.launch {
+                                        kotlinx.coroutines.delay(220)
+                                        if (houseQuery == q) {
+                                            lookupBusy = true
+                                            ua.kyiv.svitlo.data.YasnoApi.searchHouses(activeStreet.id, q)
+                                                .onSuccess { houses = it.take(8) }
+                                                .onFailure { houses = emptyList() }
+                                            lookupBusy = false
+                                        }
+                                    }
+                                } else {
+                                    houses = emptyList()
+                                }
+                            },
+                            modifier = Modifier.fillMaxWidth(),
+                            singleLine = true,
+                            shape = RoundedCornerShape(16.dp),
+                            placeholder = {
+                                Text(
+                                    text = "Номер будинку (наприклад, 1 або 10А)…",
+                                    color = colors.onSurfaceVariant.copy(alpha = 0.65f)
+                                )
+                            },
+                            colors = OutlinedTextFieldDefaults.colors(
+                                focusedTextColor = colors.onSurface,
+                                unfocusedTextColor = colors.onSurface,
+                                focusedBorderColor = colors.primary,
+                                unfocusedBorderColor = colors.outlineVariant,
+                                cursorColor = colors.primary,
+                                focusedContainerColor = colors.surfaceContainer,
+                                unfocusedContainerColor = colors.surfaceContainer
+                            )
+                        )
+                    }
+
+                    if (houses.isNotEmpty() && activeStreet != null) {
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            for (house in houses) {
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .clip(RoundedCornerShape(12.dp))
+                                        .background(colors.surfaceContainerHigh)
+                                        .clickable {
+                                            houseQuery = house.name
+                                            houses = emptyList()
+                                            lookupBusy = true
+                                            scope.launch {
+                                                ua.kyiv.svitlo.data.YasnoApi.lookupGroup(activeStreet.id, house.id)
+                                                    .onSuccess { foundGroup ->
+                                                        val formatted = "${activeStreet.name}, ${house.name}"
+                                                        onAddressChange(formatted)
+                                                        if (foundGroup != null) {
+                                                            onSelectGroup(foundGroup)
+                                                            lookupStatus = "Знайдено підчергу ${ScheduleMath.groupLabel(foundGroup)} для $formatted"
+                                                        } else {
+                                                            lookupStatus = "Для цього будинку підчергу не знайдено"
+                                                        }
+                                                    }
+                                                    .onFailure {
+                                                        lookupStatus = "Не вдалося перевірити адресу. Спробуйте ще раз."
+                                                    }
+                                                lookupBusy = false
+                                            }
+                                        }
+                                        .padding(horizontal = 14.dp, vertical = 10.dp)
+                                ) {
+                                    Text(
+                                        text = "${activeStreet.name}, ${house.name}",
+                                        color = colors.onSurface,
+                                        fontSize = 14.sp
+                                    )
+                                }
+                            }
+                        }
+                    }
+
+                    if (lookupBusy) {
+                        Text(
+                            text = "Пошук…",
+                            color = colors.onSurfaceVariant,
+                            fontSize = 12.sp
+                        )
+                    } else if (lookupStatus != null) {
+                        Text(
+                            text = lookupStatus.orEmpty(),
+                            color = colors.primary,
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.Medium
+                        )
+                    }
+
+                    Text(
+                        text = "Підпис у шапці та на віджеті:",
+                        color = colors.onSurfaceVariant,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Medium
                     )
                     OutlinedTextField(
                         value = address,
@@ -631,21 +824,11 @@ fun SettingsScreen(
             item(key = "group_section") {
                 SettingsSection(title = "Група (підчерга)") {
                     Text(
-                        text = "Оберіть підчергу вашого будинку для ДТЕК Київ. Номер підчерги можна дізнатися за адресою на офіційному сайті ДТЕК.",
+                        text = "Або оберіть підчергу вручну зі списку ДТЕК Київ:",
                         color = colors.onSurfaceVariant,
                         fontSize = 14.sp,
                         lineHeight = 20.sp
                     )
-                    Button(
-                        onClick = onOpenDtek,
-                        shape = RoundedCornerShape(20.dp),
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = colors.secondaryContainer,
-                            contentColor = colors.onSecondaryContainer
-                        )
-                    ) {
-                        Text("Дізнатися підчергу на сайті ДТЕК")
-                    }
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         for (row in groupRows) {
                             ConnectedToggleRow(

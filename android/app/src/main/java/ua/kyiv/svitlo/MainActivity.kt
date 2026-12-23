@@ -132,7 +132,8 @@ private fun SvitloAppRoot(
                 MirrorUiState(
                     status = ScheduleMath.mirrorStatusOf(initialCache.data),
                     checkedAtMs = store.getLastCheckedAt().takeIf { it > 0L } ?: initialCache.fetchedAtMs,
-                    lastUpdatedMs = initialCache.data.lastUpdatedEpochMs
+                    lastUpdatedMs = initialCache.data.lastUpdatedEpochMs,
+                    directStatus = if (initialCache.data.directSource) MirrorStatus.OK else MirrorStatus.IDLE
                 )
             } else {
                 MirrorUiState()
@@ -202,27 +203,52 @@ private fun SvitloAppRoot(
         if (busy) return
         busy = true
         lastAttemptAt = System.currentTimeMillis()
-        mirror = mirror.copy(status = MirrorStatus.LOADING, message = "")
+        mirror = mirror.copy(
+            status = MirrorStatus.LOADING,
+            message = "",
+            directStatus = MirrorStatus.LOADING,
+            directMessage = ""
+        )
         scope.launch {
             when (val res = repository.fetchLatest()) {
                 is FetchResult.Success -> {
                     data = res.cached.data
                     val nowMs = System.currentTimeMillis()
                     nowEpochMs = nowMs
+                    val mirrorAgeOk = res.mirrorLastUpdatedMs > 0L &&
+                        (nowMs - res.mirrorLastUpdatedMs) <= Config.MIRROR_STALE_MS
+                    val mirrorSt = when {
+                        !res.mirrorOk -> MirrorStatus.ERROR
+                        mirrorAgeOk -> MirrorStatus.OK
+                        else -> MirrorStatus.STALE
+                    }
                     mirror = MirrorUiState(
-                        status = ScheduleMath.mirrorStatusOf(res.cached.data, nowMs),
-                        message = "",
+                        status = mirrorSt,
+                        message = res.mirrorError,
                         checkedAtMs = nowMs,
-                        lastUpdatedMs = res.cached.data.lastUpdatedEpochMs
+                        lastUpdatedMs = res.mirrorLastUpdatedMs,
+                        directStatus = if (res.directOk) MirrorStatus.OK else MirrorStatus.ERROR,
+                        directMessage = res.directError
                     )
                     historyVersions = store.readHistoryForGroup(group)
                     onWidgetsDirty()
                     if (manual) {
-                        showToast(if (res.updatedSchedule) "Графік оновлено" else "Без змін")
+                        val toastMsg = when {
+                            res.directOk && res.updatedSchedule -> "Оновлено напряму з ДТЕК / YASNO"
+                            res.directOk -> "Актуально · перевірено напряму з ДТЕК / YASNO"
+                            res.updatedSchedule -> "Оновлено з резервного дзеркала"
+                            else -> "Без змін"
+                        }
+                        showToast(toastMsg)
                     }
                 }
                 is FetchResult.Failure -> {
-                    mirror = mirror.copy(status = MirrorStatus.ERROR, message = res.message)
+                    mirror = mirror.copy(
+                        status = MirrorStatus.ERROR,
+                        message = res.message,
+                        directStatus = MirrorStatus.ERROR,
+                        directMessage = res.message
+                    )
                     if (manual) {
                         showToast(res.message)
                     }

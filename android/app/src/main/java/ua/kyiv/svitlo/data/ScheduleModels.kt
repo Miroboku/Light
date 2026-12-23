@@ -41,7 +41,8 @@ data class MirrorData(
     val factUpdate: String,
     val factDays: Map<Long, Map<String, Map<Int, String>>>,
     val presetDays: Map<String, Map<Int, Map<Int, String>>>,
-    val schNames: Map<String, String>
+    val schNames: Map<String, String>,
+    val directSource: Boolean = false
 )
 
 data class CachedMirror(
@@ -112,5 +113,7 @@ data class MirrorUiState(
     val status: MirrorStatus = MirrorStatus.IDLE,
     val message: String = "",
     val checkedAtMs: Long = 0L,
-    val lastUpdatedMs: Long = 0L
+    val lastUpdatedMs: Long = 0L,
+    val directStatus: MirrorStatus = MirrorStatus.IDLE,
+    val directMessage: String = ""
 )
